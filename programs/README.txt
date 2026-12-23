@@ -4,6 +4,7 @@ Python 3.9 or newer, numpy, scipy; python-flint for coefficient.py.  Run from th
 static_inequality.py                               contraction maps (contraction_maps.json), all pairs, exact; under 2 s
 coefficient.py                                     K(0), c4, c2 in ball arithmetic; closed form of K; c4 of the layouts; under 2 s
 theorem1_constants.py                              constants of the proof of Theorem 1; about 2 s
+existence_constants.py                             constants of the existence proof, delta_1 >= 3.8e-4; under 2 s
 null_reductions.py                                 null reductions of six five-party inequalities; under 2 s
 evaluate.py                                        table of the paper from output/*.txt; under 2 s
 extremal_global.py controls | orders | table       solver T; "table quick" takes under 2 s, "table" some seconds

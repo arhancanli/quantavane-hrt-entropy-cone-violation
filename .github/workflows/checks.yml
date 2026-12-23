@@ -32,6 +32,8 @@ jobs:
         run: ./run_and_check.sh python3 coefficient.py
       - name: Constants of Theorem 1
         run: ./run_and_check.sh python3 theorem1_constants.py
+      - name: Constants of the existence proof
+        run: ./run_and_check.sh python3 existence_constants.py
       - name: Null reductions
         run: ./run_and_check.sh python3 null_reductions.py
       - name: Table from the stored output

@@ -14,9 +14,9 @@ holds in every static state. In pure AdS4, without matter, there are five region
 E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge, in the order B, A, C, D. B and C are cut out of E almost along one null direction, A and D out of the complement almost along the other one. All extremal surfaces then lie near one null plane, where the inequality is saturated. The conditional mutual information I(A:D|X) is a positive quadratic form in the displacement of the edge of X: the square of the shear of its extremal surface. Its positivity is strong subadditivity. The static inequality would need this form to be subadditive, and a positive quadratic form with a positive mixed term is not. In three bulk dimensions there is no shear and no effect.
 
 ## Results
-- **Theorem 1.** For one explicit layout, with lenses of size delta <= 1e-6 and a tilt 0 < eta <= 1e-7 delta^2 away from the null directions, the maximin entropies satisfy 4G (left side minus right side) <= -2e-11 delta^4 < 0.
-- **Theorem 2.** For every layout in this order and small delta the difference is -c4 delta^4 + c2 eta delta^2 up to delta^6 and eta delta^4, with c4 >= (12/pi^3)(132 ln 2 - 91)[bc][ad] > 0. The extremal surfaces are constructed and shown to be the HRT surfaces, by the maximin definition and as least extremal surfaces.
-- The related inequality with nine more terms (number 7 in arXiv:2508.21823, one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter) is violated too, and no graph model by minimal cuts reproduces these entropies.
+- **Theorem 1.** For one explicit layout, with lenses of size delta <= 1e-6 and a tilt 0 < eta <= 1e-7 delta^2 away from the null directions, the HRT entropies satisfy 4G (left side minus right side) <= -2e-11 delta^4 < 0. The extremal surfaces are constructed, and the maximin form and the extremal form of the HRT formula are shown to agree for them.
+- **Theorem 2.** For every layout in this order and all delta below an explicit bound the difference is -c4 delta^4 + c2 eta delta^2 up to delta^6 and eta delta^4, with c4 >= (12/pi^3)(132 ln 2 - 91)[bc][ad] > 0.
+- The related inequality with nine more terms (number 7 in arXiv:2508.21823, one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter) is violated too if the entropies of the four lenses obey subadditivity. No graph model by minimal cuts reproduces the entropies of these regions.
 - **Numerical, without expansion:** three solvers that share no code give the same values and show the violation for lenses of ordinary size, up to a displacement of about 0.45 times the radius of the disc. For example -3.8625e-7 at displacement 0.3 and eta = 2e-5.
 
 ## What was known
@@ -27,7 +27,8 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 ## What is not claimed
 - No law of quantum mechanics is violated. Strong subadditivity and monogamy hold for these regions.
 - The proof is for four bulk dimensions. The violation is small, and the regions are close to light-like. All statements are at leading order in Newton's constant.
-- In Theorem 1 the step from the maximin entropy to the extremal surface at the explicit delta rests on Wall's theorem and its assumptions. Theorem 2 does not use it, but its delta_0 is not computed.
+- "Least extremal surface" means least in a class of extremal surfaces that is defined in the paper; it contains all that are twice differentiable up to the conformal boundary and bound a uniformly spacelike region.
+- Subadditivity for the thin lenses alone, which the statement about inequality number 7 needs, is assumed, not proved.
 - The numerical values have no rigorous error bounds.
 
 ## Programs
@@ -38,6 +39,7 @@ Python 3.9 or newer with `numpy` and `scipy`; `coefficient.py` also needs `pytho
 | `static_inequality.py` | exact check of the contraction maps, which prove the static inequality |
 | `coefficient.py` | the coefficient c4: ball arithmetic, closed form, direct integrals |
 | `theorem1_constants.py` | the constants in the proof of Theorem 1 |
+| `existence_constants.py` | the constants in the existence proof, among them the bound delta_1 >= 3.8e-4 |
 | `extremal_hemisphere.py`, `extremal_half_plane.py`, `extremal_global.py` | the three solvers S, F, T |
 | `evaluate.py` | the table of the paper from the output lines in `programs/output` |
 | `null_reductions.py` | which other five-party inequalities can be reached by the same mechanism |
