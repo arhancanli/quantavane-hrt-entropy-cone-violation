@@ -1,0 +1,402 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm,top=1.9cm,bottom=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\half}{\tfrac12}\newcommand{\Ac}{\mathcal A}\newcommand{\Hk}{H_\kappa}\newcommand{\Hh}{\mathbb H^2}
+\newcommand{\dd}{\mathrm d}\newcommand{\QE}{Q_E}\newcommand{\QS}{Q_7}\newcommand{\norm}[1]{\|#1\|}\newcommand{\sg}{\sigma}
+\newcommand{\br}[2]{[#1#2]}\newcommand{\pot}[1]{\cdot10^{#1}}
+\emergencystretch=1.5em
+\title{\vspace{-14mm}Holographic entropies of regions near a null plane\\violate a static entropy inequality}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{\small Preprint, version 1.0, December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Entropies of boundary regions in static holographic states obey strong subadditivity, monogamy of mutual information and infinitely many further linear inequalities. We show that a five-party inequality of this kind, a reduced form of one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter, fails for the entropies of the Hubeny--Rangamani--Takayanagi (HRT) formula in pure AdS$_4$ without matter. The regions $A,B,C,D,E$ lie on one spacelike slice of the boundary. $E$ is close to a half-plane or a disc, and $A,B,C,D$ are thin lenses along its edge in the order $B,A,C,D$. All entangling curves lie at a small distance $\delta$ from a common null plane, on which the inequality is saturated. We prove that the leading correction is $-c_4\delta^4$, an integral over products of shears of extremal surfaces, with an explicit positive lower bound for $c_4$. For small $\delta$ we construct the extremal surfaces and show that they are the HRT surfaces. A two-sided bound for the maximin entropy with explicit constants gives the violation for one layout for all $\delta\le10^{-6}$. Three separate numerical solvers confirm the formula and show the violation up to $\delta\approx0.45$ in units of the radius of the disc. Strong subadditivity and monogamy hold, and no law of quantum mechanics is violated. The result says that in four bulk dimensions the entropies of time-dependent holographic configurations are not limited by the static entropy cone, and that no graph model reproduces them. The effect is absent in three bulk dimensions, in agreement with Czech and Dong.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question, and what was known and expected}\label{known}
+In a static holographic state the entropy of a boundary region is, to leading order in Newton's constant $G_N$, the area of a minimal surface divided by $4G_N$ (Ryu and Takayanagi, RT) \cite{RT}. These entropies obey strong subadditivity \cite{HT}, monogamy of mutual information \cite{HHM} and infinitely many further linear inequalities. They are exactly the inequalities obeyed by minimum cuts of weighted graphs \cite{BNOSSW}, and they define the \emph{static entropy cone}. In a time-dependent configuration the area is that of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT) \cite{HRT}. Do these entropies obey the same inequalities?
+
+\textbf{The nearest work} is that of Bao and Ferko \cite{BF} (August 2026, $D=4$). They write the inequality \eqref{Qfull} as an Ingleton combination conditioned on $E$, and use it when $I(B{:}C|E)=0$, which the vacuum gives on a null plane. They have the area functional for displacements in two null directions with its term of fourth order, and the conditional mutual information of two bumps in one null direction under a displacement in the other one that is common to all regions. They assume that the inequality holds for HRT entropies. New here is that the second displacement differs from region to region. This gives a term with four regions, and its sign is wrong for the inequality.
+
+\textbf{Known and expected before:}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Grimaldi, Headrick and Hubeny \cite{GHH} studied regions on one light cone or null plane. There every inequality is saturated in the vacuum, by the Markov property of the vacuum (Casini, Test\'e and Torroba \cite{CTT1,CTT2}), and for small changes of the state no inequality fails at first order, given a combinatorial property proved in \cite{GHHS,CFWX}. This, the results in $D=3$ and further evidence led to the expectation that all static inequalities hold for HRT entropies in every dimension \cite{GHH,GGHH2,Gt,GH}; the review \cite{GH} lists the question as open.
+\item Wall \cite{W} proved strong subadditivity and monogamy for HRT entropies in every dimension, by the maximin construction. Rota and Weinberg \cite{RW} showed that maximin alone gives no further inequality for five parties. They, and Hern\'andez-Cuenca \cite{HC}, noted that the set of HRT entropies could be larger than the static cone.
+\item In bulk dimension $D=3$ all inequalities with a contraction proof hold for simply connected bulks (Czech and Dong \cite{CD}); for wormholes see \cite{GGHH1,Ca1}. They wrote that the proof is unlikely to extend to higher dimensions in its present form. Numerical tests of five-party inequalities \cite{E,Cag,GGHH1} were made in $D=3$, where the effect of this paper is absent; we have not found one in $D\ge4$.
+\item In any dimension the inequalities hold for large regions at late times at leading order (Bao and Mezei \cite{BM}), and for regions with a common symmetry \cite{Ca2}. Zhao \cite{Z} constructs a graph model under a condition on each pair of HRT surfaces: what is called their exposed region must not be empty. For our regions see Section~\ref{exposed}.
+\end{itemize}
+
+We have not found an earlier violation of a static inequality by HRT entropies in a classical bulk that obeys the null energy condition. We searched the citation lists of the works above in INSPIRE, the recent arXiv listings, DataCite (which contains Zenodo), HAL, Hexagon and GitHub. OpenAlex and Semantic Scholar refused our queries, and some theses and recorded talks were not opened. Known failures have another reason: a violated energy condition \cite{Cag} or a radial cutoff at finite distance \cite{GMW}.
+
+\subsection{Results}
+The inequality is
+\begin{equation}\label{Qfull}\begin{split}\QE={}&S(ABE)+S(ACE)+S(ADE)+S(BDE)+S(CDE)\\&-S(ABDE)-S(ACDE)-S(BCE)-S(AE)-S(DE)\ \ge0 .\end{split}\end{equation}
+It holds in every static state (Proposition~\ref{static}). It is \cite[eq.~(3.19)]{GHH}, the part with $E$ of inequality number 7 there, \cite[eq.~(3.18)]{GHH}, which up to relabelling is one of the five-party inequalities of \cite{BNOSSW}:
+\begin{equation}\label{Q7}\begin{split}\QS={}&S(AD)+S(BC)+S(ABE)+S(ACE)+S(ADE)+S(BDE)+S(CDE)\\&-S(ABDE)-S(ACDE)-S(BCE)-S(AE)-S(DE)-S(A)-S(B)-S(C)-S(D)\ \ge0.\end{split}\end{equation}
+\begin{theorem}\label{T1} In pure AdS$_4$ let $A,B,C,D,E$ be the regions of Section~\ref{regions} with the explicit bumps \eqref{layout}, on one uniformly spacelike slice of the boundary. If $0<\delta\le10^{-6}$ and $0<\eta\le10^{-7}\delta^2$, then the maximin entropies \eqref{maximin} satisfy
+\[4G_N\,\QE\ \le\ -2\pot{-11}\,\delta^4\ <\ 0 .\]\end{theorem}
+Here $\delta$ is the size of the lenses and $\eta$ measures how far they are from light-like: $\eta=0$ is the null case, $\eta=1$ the static one. The maximin entropy is the largest value, over all bulk slices through the edge of a region, of the least area on the slice. It is the area of the HRT surface by \cite[Theorem~15]{W}. That theorem has hypotheses that we cannot simply quote at an explicit $\delta$: a generic condition on null rays, which pure AdS does not satisfy (Wall remarks that one can drop it), the existence of stable maximin surfaces, which is assumed there in general, and the treatment of divergent areas as finite. The next theorem does not use it. For small $\delta$ it proves that both definitions agree. At $\eta=0$ some points of the edges are only null separated, and the statement is about the limit; regions on a spacelike slice need $\eta>0$. For functions $p,q$ on the line with disjoint supports put $\br pq=\iint p(y)\,q(y')\,|y-y'|^{-4}\,\dd y\,\dd y'$.
+\begin{theorem}\label{T2} Let $b,a,c,d\ge0$ be nonzero $C^3$ functions on the line whose supports are compact, disjoint and in the order $B,A,C,D$. There are $\delta_0,C>0$ such that for $0<\delta\le\delta_0$ and $0\le\eta\le1$ the HRT entropies satisfy
+\begin{equation}\label{main}\bigl|\,4G_N\QE+c_4\delta^4-c_2\,\eta\,\delta^2\bigr|\le C(\delta^6+\eta\,\delta^4),\end{equation}
+\begin{equation}\label{c4bound}c_2=\frac6\pi\bigl(\br bc+\br ad\bigr),\qquad c_4\ \ge\ \frac{12}{\pi^3}\,(132\ln2-91)\,\br bc\,\br ad\ >\ 0 .\end{equation}
+Each of the ten surfaces in $\QE$ exists as an extremal surface that is smooth inside and $C^2$ up to the boundary; it is a graph near the null plane and the only one in the neighbourhood of radius $\delta$ described in Proposition~\ref{exist}. Its regulated area is the maximin value \eqref{maximin}. It is also the least one among all extremal surfaces $\gamma'$ for the same region that are $C^2$ up to the conformal boundary, including the point at infinity of the edge, and that bound together with the region a spacelike hypersurface.\end{theorem}
+So for every interlaced layout $\QE<0$ if $\delta$ is small and $0<\eta<\half(c_4/c_2)\delta^2$. The order $B,A,C,D$ stands for all orders in which $B,C$ separate $A,D$ on the closed line: $\QE$ is symmetric under $B\leftrightarrow C$ and under $A\leftrightarrow D$, and $c_4$ under the exchange of the two pairs. This condition is sufficient but not necessary; Section~\ref{other} has a nested example. The scale and the position of the edge of $E$ do not matter: isometries map the line to any circle, so $E$ may be a bounded region close to a disc.
+\begin{corollary}\label{cQ7} In both theorems inequality \eqref{Q7} is violated as well: $\QS\le\QE<0$, for every regularization of the entropies of $A,B,C,D,AD,BC$ as in Section~\ref{entropy} for which $\QS$ is defined.\end{corollary}
+\begin{corollary}\label{nograph} The entropies of these regions do not lie in the static entropy cone. There is no weighted graph, and no other model by minimal cuts, whose minimum cuts for the ten regions in \eqref{Qfull} are these entropies up to a common constant.\end{corollary}
+\begin{proof} Minimum cuts obey \eqref{Qfull} (Proposition~\ref{static}), and a common constant cancels in it.\end{proof}
+Theorem~\ref{T1} is a statement about very thin lenses, because its error bounds are crude. In Theorem~\ref{T2} the bound $\delta_0$ is not computed. Section~\ref{num} contains numerical computations without expansion, by three solvers that share no code. They show the violation for lenses of ordinary size, up to a displacement of about $0.45$ times the radius of the disc, and they agree with \eqref{main}.
+
+\subsection{Why it happens}\label{why}
+Let the entangling curves lie near the null plane. Let $X$ be a region whose edge is displaced by $u_X$ along one null direction, and let $A$ and $D$ be thin lenses along the other null direction. The conditional mutual information $I(A{:}D|X)$ then measures how the area changes when $A$ and $D$ are both added. By the focusing equation this is the square of the shear of the surface of $X$, integrated with positive weights:
+\begin{equation}\label{shear}4G_N\,I(A{:}D|X)\simeq\frac14\int w\,v_Av_D\,|\sigma[u_X]|^2=:N(u_X)\ \ge0 .\end{equation}
+It is a \emph{quadratic form} in $u_X$. Its positivity is strong subadditivity. The combination \eqref{Qfull} can be written as
+\begin{equation}\label{QE}\QE=I(A{:}D|BE)+I(A{:}D|CE)+I(B{:}C|E)-I(A{:}D|E),\qquad \QS=\QE-I(A{:}D)-I(B{:}C)\le\QE .\end{equation}
+On the null plane $I(B{:}C|E)=0$. The edges of $BE$, $CE$ and $E$ are displaced by $u_C$, $u_B$ and $u_B+u_C$. So the static inequality would need
+\[N(u_B+u_C)\le N(u_B)+N(u_C).\]
+A positive quadratic form has this property only if its mixed term is not positive. The mixed term is $\half\int w\,v_Av_D\,\sigma[u_B]{:}\sigma[u_C]$. For lenses in the order $B,A,C,D$ it is an integral over products of nonnegative Fourier transforms (Section~\ref{sign}), so it is positive, and the inequality fails. In $D=3$ the extremal surfaces are curves and have no shear. This is why the effect is absent there.
+
+\subsection{Meaning and limits}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The state is the vacuum. By the HRT formula the statement holds for the vacuum of every three-dimensional conformal field theory with an Einstein gravity dual, at leading order in $G_N$. The time dependence is only in the shape of the regions.
+\item No law of quantum mechanics is violated. Inequalities \eqref{Qfull} and \eqref{Q7} are not inequalities of quantum information; they are properties of static holographic states. Strong subadditivity and monogamy hold for our regions. The first is the positivity of \eqref{shear}.
+\item The entropies of time-dependent configurations are therefore not limited by the static entropy cone. A graph or tensor network model whose entropies are minimal cuts cannot describe these regions. The introduction of \cite{GGHH2} lists four possible outcomes for the relation of the two cones. For $D=4$ it is the last one: they are different. In particular a cooperating configuration of time-sheets in the sense of that paper, which would define a graph, does not exist for our regions.
+\item The effect is small. In our computations $4G_N|\QE|$ reaches $10^{-6}$ in units of the squared AdS radius, for entropies with finite parts of order $6$. The regions are close to light-like: $\eta$ must be smaller than about $(c_4/c_2)\delta^2$. For lenses on one time slice the inequality holds. Quantum corrections are not considered, and we do not discuss for which $G_N$ the violation would be larger than they are.
+\item We prove the statement for $D=4$ and the order $B,A,C,D$. Section~\ref{other} contains what we know about other orders, other dimensions and other inequalities.
+\end{itemize}
+
+\section{The regions and the inequality}
+\subsection{Slice and regions}\label{regions}
+We use the Poincar\'e patch $\dd s^2=z^{-2}(\dd z^2+\dd y^2+\dd x^2-\dd t^2)$, $z>0$, with AdS radius one, and
+\[u=t-x,\qquad v=t+x,\qquad \dd x^2-\dd t^2=-\dd u\,\dd v .\]
+For four $C^3$ functions $b,a,c,d\ge0$ of $y$ (``bumps'') with disjoint compact supports $I_B,I_A,I_C,I_D$ and for $\delta>0$, $0<\eta\le1$ let
+\[x_+=\frac\delta2\,(b+c+\eta a+\eta d),\qquad x_-=\frac\delta2\,(\eta b+\eta c+a+d).\]
+The boundary slice $\Sigma_0$ is the graph $t=-x_+$ for $x\ge x_+$, $t=-x_-$ for $x\le-x_-$, with $t$ linear in $x$ between. On it
+\[E=\{x>x_+(y)\},\qquad B,C,A,D=\{-x_-<x<x_+\}\text{ over }I_B,I_C,I_A,I_D,\qquad O=\{x<-x_-\}.\]
+$O$ is the purifier. Over $I_B$ and $I_C$ the slope of $t$ in the direction $x$ is $-k$ and over $I_A$ and $I_D$ it is $+k$, with $k=(1-\eta)/(1+\eta)$; the slope in the direction $y$ is there at most $\eta\delta l/(1+\eta)$, where $l$ is the largest slope of a bump, and outside at most $\delta l/2$. As $1-k^2=4\eta/(1+\eta)^2$, for $\delta l<2$ and $\eta>0$ the gradient of $t$ is smaller than one in a uniform way. So $\Sigma_0$ is a uniformly spacelike Lipschitz slice, and any two of its points are spacelike separated.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.6,font=\footnotesize]
+\begin{scope}
+\draw[gray!60] (-4,0)--(4,0);
+\fill[blue!18] (-3.7,0) .. controls (-3.0,0) and (-3.0,1.1) .. (-2.6,1.1) .. controls (-2.2,1.1) and (-2.2,0) .. (-1.5,0)--cycle;
+\fill[blue!18] (0.3,0) .. controls (0.7,0) and (0.7,0.7) .. (1,0.7) .. controls (1.3,0.7) and (1.3,0) .. (1.7,0)--cycle;
+\fill[red!18] (-1.5,0) .. controls (-1.1,0) and (-1.1,-0.7) .. (-0.8,-0.7) .. controls (-0.5,-0.7) and (-0.5,0) .. (-0.1,0)--cycle;
+\fill[red!18] (1.7,0) .. controls (2.2,0) and (2.2,-1.1) .. (2.8,-1.1) .. controls (3.2,-1.1) and (3.2,0) .. (3.9,0)--cycle;
+\draw[thick,blue!70!black] (-3.7,0) .. controls (-3.0,0) and (-3.0,1.1) .. (-2.6,1.1) .. controls (-2.2,1.1) and (-2.2,0) .. (-1.5,0);
+\draw[thick,blue!70!black] (0.3,0) .. controls (0.7,0) and (0.7,0.7) .. (1,0.7) .. controls (1.3,0.7) and (1.3,0) .. (1.7,0);
+\draw[thick,red!70!black] (-1.5,0) .. controls (-1.1,0) and (-1.1,-0.7) .. (-0.8,-0.7) .. controls (-0.5,-0.7) and (-0.5,0) .. (-0.1,0);
+\draw[thick,red!70!black] (1.7,0) .. controls (2.2,0) and (2.2,-1.1) .. (2.8,-1.1) .. controls (3.2,-1.1) and (3.2,0) .. (3.9,0);
+\node at (-2.6,0.45) {$B$};\node at (1,0.3) {$C$};\node at (-0.8,-0.3) {$A$};\node at (2.8,-0.45) {$D$};\node at (-0.6,1.7) {$E$};\node at (-0.6,-1.7) {$O$};
+\draw[->] (-4,-2.3)--(-3,-2.3) node[right] {$y$};\draw[->] (-4,-2.3)--(-4,-1.3) node[above] {$x$};
+\node at (0,-3.2) {(a) the regions, seen from above};
+\end{scope}
+\begin{scope}[shift={(8.6,0.9)}]
+\draw[densely dotted] (-2.4,-2.4)--(1.1,1.1) node[above right] {$u=0$};\draw[densely dotted] (2.4,-2.4)--(-1.1,1.1) node[above left] {$v=0$};
+\draw[thick,blue!70!black] (-0.15,-0.15)--(1.5,-1.5);\draw[thick,blue!70!black] (1.5,-1.5)--(2.9,-1.5);
+\draw[thick,red!70!black] (0.15,-0.15)--(-1.5,-1.5);\draw[thick,red!70!black] (-1.5,-1.5)--(-2.9,-1.5);
+\draw[blue!70!black,densely dashed] (-0.15,-0.15)--(-2.9,-0.15);\draw[red!70!black,densely dashed] (0.15,-0.15)--(2.9,-0.15);
+\fill (1.5,-1.5) circle (2pt);\fill (-1.5,-1.5) circle (2pt);\fill (0.15,-0.15) circle (1.5pt);\fill (-0.15,-0.15) circle (1.5pt);
+\node[blue!70!black] at (0.35,-1.0) {$B$};\node[red!70!black] at (-0.35,-1.0) {$A$};\node[blue!70!black] at (2.5,-1.9) {$E$};\node[red!70!black] at (-2.5,-1.9) {$O$};\node[red!70!black] at (2.5,0.2) {$E$};\node[blue!70!black] at (-2.5,0.2) {$O$};
+\draw[->] (-2.9,-3.5)--(-2.0,-3.5) node[right] {$x$};\draw[->] (-2.9,-3.5)--(-2.9,-2.7) node[above] {$t$};
+\node at (0,-4.1) {(b) sections of the slice through $B$ and $A$};
+\end{scope}
+\begin{scope}[shift={(16.9,-1.6)}]
+\draw (-3.2,0)--(3.2,0);\draw[thick,blue!70!black] (0.75,0) arc (0:180:1.65);\draw[thick,red!70!black] (2.55,0) arc (0:180:1.65);
+\fill (-2.55,0) circle (2pt) node[below] {$B$};\fill (-0.75,0) circle (2pt) node[below] {$A$};\fill (0.75,0) circle (2pt) node[below] {$C$};\fill (2.55,0) circle (2pt) node[below] {$D$};
+\draw[->] (-3.2,0.5)--(-3.2,1.5) node[above] {$z$};
+\node at (0,-1.6) {(c) the half-plane $\Hh$};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) Four thin lenses along the edge of $E$, in the order $B,A,C,D$. $B$ and $C$ are cut out of $E$, and $A$ and $D$ out of $O$. The thickness is exaggerated. (b) Two sections $y=$ const.\ of the slice $\Sigma_0$, one through $B$ (blue) and one through $A$ (red). $B$ and $C$ lie almost along $v=0$, and $A$ and $D$ almost along $u=0$; the deviation is of relative size $\eta$. (c) All ten extremal surfaces are graphs over nearly the same half-plane $\Hh$. In the interlaced order the geodesics $BC$ and $AD$ of $\Hh$ cross.}\label{fig}
+\end{figure}
+
+\paragraph{The ten edges.} For $X=E$ together with some of $A,B,C,D$ put $x_P=1$ if $P$ is in $X$ and $x_P=0$ otherwise. The edge of $B$ towards $E$ is at $t=-x$, $x=\delta b/2$, so $(u,v)=(-\delta b,0)$, and its edge towards $O$ is at $(0,-\eta\delta b)$. For $A$ and $D$ the roles of $u$ and $v$ are exchanged. So the edge of $X$ is the graph
+\begin{equation}\label{cuts}\begin{split}u_0&=-\delta\bigl[(1-x_B)\,b+(1-x_C)\,c+\eta(1-x_A)\,a+\eta(1-x_D)\,d\bigr],\\ v_0&=-\delta\bigl[x_A\,a+x_D\,d+\eta x_B\,b+\eta x_C\,c\bigr].\end{split}\end{equation}
+\emph{At every $y$ at most one of $u_0,v_0$ is not zero.} This is why no divergent integral appears below.
+
+\paragraph{The explicit layout.} For Theorem~\ref{T1} let $\beta(s)=(1-s^2)^4$ for $|s|<1$ and $\beta=0$ otherwise, and let the bump $p$ of the party $P$ be $p(y)=h_P\,\beta((y-y_P)/h_P)$ with
+\begin{equation}\label{layout}y_B=-6,\ h_B=\tfrac65;\qquad y_A=-1,\ h_A=\tfrac15;\qquad y_C=1,\ h_C=\tfrac15;\qquad y_D=6,\ h_D=\tfrac65 .\end{equation}
+The reflection $y\to-y$ exchanges $b$ with $d$ and $a$ with $c$.
+
+\subsection{The inequality and its reduction}\label{ineq}
+\begin{proposition}[known]\label{static} For minimal surfaces in one slice, and for minimum cuts of graphs with nonnegative weights, $\QS\ge0$ and $\QE\ge0$.\end{proposition}
+\begin{proof} This is the method of contraction maps of \cite{BNOSSW}, given here with its data because everything rests on the validity of the inequality. Let $L_1,\dots,L_n$ be the regions with sign $+$ and $R_1,\dots,R_m$ those with sign $-$. For $P\in\{A,\dots,E,O\}$ let $x^P\in\{0,1\}^n$ and $y^P\in\{0,1\}^m$ be the strings that say which $L_l$ and which $R_j$ contain $P$ ($x^O=y^O=0$). Suppose that $f:\{0,1\}^n\to\{0,1\}^m$ satisfies $f(x^P)=y^P$ for all $P$ and does not increase the Hamming distance. Let $r_l$ be the region bounded by the minimal surface of $L_l$, let $W(x)$ be the set of points that lie in $r_l$ exactly if $x_l=1$, and let $r'_j$ be the union of the $W(x)$ with $f(x)_j=1$. Near a boundary region $P$ the cell is $W(x^P)$, so $r'_j$ belongs to $R_j$. A piece of area between $W(x)$ and $W(x')$ is counted $|x-x'|$ times in the sum of the areas of the $\partial r_l$, and $|f(x)-f(x')|$ times in that of the $\partial r'_j$. So $\sum_jS(R_j)\le\sum_lS(L_l)$. The same argument works for minimum cuts.
+
+For $\QE$, with $L=(ABE,ACE,ADE,BDE,CDE)$, $R=(ABDE,ACDE,BCE,AE,DE)$ and strings written as binary numbers with the lowest bit first, the values $f(0),\dots,f(31)$ are
+\[0\ 1\ 2\ 3\ 1\ 3\ 3\ 11\ 1\ 5\ 3\ 7\ 3\ 7\ 7\ 15\ 2\ 3\ 6\ 7\ 3\ 7\ 7\ 15\ 3\ 7\ 7\ 15\ 19\ 23\ 23\ 31 .\]
+For $\QS$ the map has $128$ entries; it is in the file \texttt{contraction\_maps.json} of the repository. A program checks the end points and all pairs in both cases.\end{proof}
+With a cutoff the count of areas holds exactly inside the cutoff region, and the conclusion holds for the regulated areas. The relations \eqref{QE} are identities. The inequality $\QS\le\QE$ uses only $I(A{:}D)\ge0$ and $I(B{:}C)\ge0$; it is proved at the end of Section~\ref{entropy}. The surfaces of the lenses alone, and their phases, do not matter.
+
+For a polynomial $f$ in $x_A,\dots,x_D$ let $q(f)$ be the sum over the ten regions in \eqref{Qfull} of their signs times $f$. Counting gives
+\begin{equation}\label{q}q=-1\ \text{ on }\ x_Ax_D,\ x_Bx_C,\ x_Ax_Bx_D,\ x_Ax_Cx_D,\qquad q=0\ \text{ on }1\text{ and on all other products.}\end{equation}
+
+\subsection{Area, cutoff and entropy}\label{entropy}
+Let $\Hh$ be the half-plane $\{(z,y):z>0\}$, $w=z^{-2}$ and $\dd\mu=w\,\dd z\,\dd y$. Gradients, dots and norms are Euclidean in $(z,y)$, and for two vectors $p\times q=p_zq_y-p_yq_z$. The graph $x=\mathsf X(z,y)$, $t=\mathsf T(z,y)$ with $p=\nabla\mathsf X$, $q=\nabla\mathsf T$ has the area
+\begin{equation}\label{area}\int w\,\rho(p,q)\,\dd z\,\dd y,\qquad \rho^2=\det(1+pp^t-qq^t)=(1+|p|^2)(1-|q|^2)+(p\cdot q)^2 .\end{equation}
+With $\mathsf U=\mathsf T-\mathsf X$, $\mathsf V=\mathsf T+\mathsf X$, $\Pi=\nabla\mathsf U\cdot\nabla\mathsf V$ and $J=\nabla\mathsf U\times\nabla\mathsf V$ this is
+\begin{equation}\label{area2}\rho^2=1-\Pi-\tfrac14J^2,\qquad \Pi^2+J^2=|\nabla\mathsf U|^2|\nabla\mathsf V|^2 .\end{equation}
+Two properties are used below.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(a)] For fixed $q$ with $|q|<1$, $\rho^2=(1-|q|^2)+p^t[(1-|q|^2)1+qq^t]p$, so $\rho$ is convex in $p$.
+\item[(b)] For fixed $p$, $\rho^2=(1+|p|^2)-q^tNq$ with $N=(1+|p|^2)1-pp^t\ge1$. So on the set $\rho^2\ge0$ the function $\rho$ is concave in $q$, with second derivative at most $-(1+|p|^2)^{-1/2}$.
+\end{itemize}
+\emph{Cutoff.} The function $s=(1+z^2+y^2)/(2z)\ge1$ is the hyperbolic cosine of the distance to $(1,0)$ in $\Hh$. Let $\Hk=\{s<1/\kappa\}$, a disc of $\Hh$ with perimeter less than $2\pi/\kappa$, and $B_\kappa=\{(z,y,x,t):s(z,y)<1/\kappa\}$. For a surface $m$ put
+\[\Ac(m)=\limsup_{\kappa\to0}\bigl[\operatorname{Area}(m\cap B_\kappa)-\operatorname{Area}(\Hk)\bigr].\]
+All bounds below hold in the same way for the lower limit.
+
+\emph{Slices.} The ends of every edge lie at spacelike infinity of the patch. So a complete achronal slice $\Sigma$ through the edge $\partial X$ lies in the closed patch. The patch is conformal to a convex half-space of Minkowski space, so $\Sigma$ is a graph $t=\hat{\mathsf T}(z,y,x)$ with $|\hat{\mathsf T}(q)-\hat{\mathsf T}(q')|\le|q-q'|$, also for points $q'$ of $\partial X$. Only $\partial X$ has to lie in $\Sigma$, not $\Sigma_0$. A slice may contain a part of the horizon of the patch, where $s=\infty$ and which $\Ac$ does not see. This is harmless: the surfaces used for the upper bound below reach the horizon in a null set of area zero, and the slices used for the lower bound do not touch it.
+
+\emph{Surfaces.} A surface in $\Sigma$ that belongs to $X$ is the boundary $m=\partial r$ of a set $r\subset\Sigma$ of locally finite perimeter such that for some $\Lambda$ and all $(z,y)$ the set of $x$ on which the indicator function $1_r$ differs from $1_{x>X_0(y)}$ has length at most $\Lambda z$; here $x=X_0(y)$ on the edge. Every surface that ends on $\partial X$ and is $C^1$ and transversal to the conformal boundary, including the point at infinity, has this property.
+
+\emph{Entropy.} Following Wall \cite{W},
+\begin{equation}\label{maximin}4G_NS(X)=\sup_\Sigma\ \inf_{m\subset\Sigma}\ \Ac(m).\end{equation}
+The cutoff depends only on $(z,y)$, so the subtracted constant $\operatorname{Area}(\Hk)$ cancels exactly in $\QE$, which has five terms of each sign. Section~\ref{hrt} shows that for small $\delta$ this is the area of the extremal surface, and that every other local cutoff gives the same $\QE$.
+
+\emph{Proof of Corollary~\ref{cQ7}.} The regions $A,D,AD$ need another subtraction. Let $R_A(\kappa),R_D(\kappa)$ be any functions, use them in place of $\operatorname{Area}(\Hk)$ for $A$ and $D$, and use $R_A+R_D$ for $AD$; and similarly for $B,C$. We assume only that $S(A),\dots,S(D)$ are then finite, since otherwise $\QS$ has no meaning. A slice $\Sigma$ through $\partial(AD)$ passes through $\partial A$ and $\partial D$. If $m,m'$ are allowed surfaces for $A$ and $D$ in it, $m\cup m'$ contains an allowed surface for $AD$, and $\Ac$ is subadditive because it is an upper limit. So the infimum for $AD$ on $\Sigma$ is at most the sum of those for $A$ and $D$, which is at most $4G_N(S(A)+S(D))$. Take the supremum over $\Sigma$: $S(AD)\le S(A)+S(D)$. In the same way $S(BC)\le S(B)+S(C)$, and $\QS\le\QE$ by \eqref{QE}.\qed
+
+\section{Harmonic extension}\label{ext}
+On the null plane the extremal surfaces solve the linear equation $Lf=0$ with
+\[Lf=w^{-1}\nabla\cdot(w\nabla f)=f_{zz}+f_{yy}-\tfrac2zf_z ,\qquad \mathcal P(z,y)=\frac2\pi\,\frac{z^3}{(z^2+y^2)^2},\quad L\mathcal P=0,\ \int\mathcal P\,\dd y=1 .\]
+For a bump $p$ let $U_p(z,y)=\int\mathcal P(z,y-y')p(y')\,\dd y'=\frac2\pi\int(1+s^2)^{-2}p(y-zs)\,\dd s$ be its extension. The following bounds hold; $m_p=\int p$ and $\operatorname{dist}$ is the distance to the support of $p$.
+\begin{align}
+&|\nabla U_p|\le g_0:=\sup|p'|\,(1+4/\pi^2)^{1/2},\label{b1}\\
+&|\partial_zU_p|\le z\sup|p''|,\qquad |U_p-p|\le\half z^2\sup|p''|,\label{b2}\\
+&|\nabla U_p|\le\frac6\pi\,\frac{m_pz^2}{\operatorname{dist}^4},\label{b3}\\
+&\int w\,\nabla U_p\cdot\nabla U_q\,\dd z\,\dd y=-\frac6\pi\br pq\quad\text{for disjoint supports},\label{b4}\\
+&z^j|\nabla^j(\partial_iU_p\,\partial_kU_q)|\le C_js^{-2}\quad\text{for disjoint supports}.\label{b5}
+\end{align}
+For \eqref{b1}: $\partial_yU_p$ is an average of $p'$, and $\partial_zU_p=-\frac2\pi\int s(1+s^2)^{-2}p'(y-zs)\,\dd s$ with $\int|s|(1+s^2)^{-2}\dd s=1$. For \eqref{b2} use $\int s(1+s^2)^{-2}\dd s=0$ and $\int s^2(1+s^2)^{-2}\dd s=\pi/2$. For \eqref{b3} note $|\nabla\mathcal P|=\frac2\pi z^2r^{-4}(9-8z^2/r^2)^{1/2}$ with $r^2=z^2+y^2$. For \eqref{b4} integrate by parts over $z>\kappa$; the boundary term is $-\int\kappa^{-2}U_p\,\partial_zU_q\,\dd y$, and near the support of $p$ one has $U_q=\frac2\pi z^3\int q(y')|y-y'|^{-4}\dd y'\,(1+O(z^2))$. For \eqref{b5}: $\partial_yU_p$ solves $Lf=0$ and $\partial_zU_p$ solves $Lf=-2z^{-2}f$. Both equations are invariant under $(z,y)\to(\lambda z,y_0+\lambda y)$, so interior estimates and \eqref{b1} give $z^j|\nabla^j\nabla U_p|\le C_j$ everywhere. At a fixed positive distance from the support of $p$ the kernel gives the better bound $C_js^{-2}$. Two bumps with disjoint supports are never both near.
+
+For a region $X$ let $\mathsf U_a,\mathsf V_a$ be the extensions of its data $u_0,v_0$ from \eqref{cuts}, $\mathsf X_a=\half(\mathsf V_a-\mathsf U_a)$, $\mathsf T_a=\half(\mathsf U_a+\mathsf V_a)$, and
+\[p=\nabla\mathsf X_a,\qquad q=\nabla\mathsf T_a,\qquad m_0=|\nabla\mathsf U_a||\nabla\mathsf V_a| .\]
+By \eqref{cuts} and \eqref{b5}, $m_0=O(s^{-2})$, so $\int w\,m_0\,\dd z\,\dd y<\infty$.
+
+\section{A two-sided bound for the entropy}\label{two}
+The functions $\mathsf X_a,\mathsf T_a$ do not solve the extremality equations. They are good enough for a bound from above and from below. No existence theorem for extremal surfaces is used. Let
+\[F(\mathsf X,\mathsf T)=\int w\,(\rho-1)\,\dd z\,\dd y,\qquad r_q=\rho_q+q,\quad r_p=\rho_p-p\quad\text{at }(\mathsf X_a,\mathsf T_a),\]
+where $\rho_p,\rho_q$ are the partial gradients of $\rho$. From $\rho_q=-[(1+|p|^2)q-(p\cdot q)p]/\rho$, $\rho_p=[(1-|q|^2)p+(p\cdot q)q]/\rho$ and $|p\times q|=\half|J|$ one gets $|r_q|\le|q||1-1/\rho|+|p||J|/(2\rho)$ and $|r_p|\le|p||1-1/\rho|+|q||J|/(2\rho)$. Since $|\Pi|,|J|\le m_0$ and $|p|+|q|\le(|\nabla\mathsf U_a|^2+|\nabla\mathsf V_a|^2)^{1/2}$, for $m_0\le10^{-2}$
+\begin{equation}\label{res}|r_q|,|r_p|\le\frac{m_0}2(1+3m_0)\bigl(|\nabla\mathsf U_a|^2+|\nabla\mathsf V_a|^2\bigr)^{1/2} .\end{equation}
+\begin{proposition}\label{P} If $|\nabla\mathsf U_a|,|\nabla\mathsf V_a|\le\frac1{100}$ everywhere, then
+\[-0.51\int w|r_p|^2\,\dd z\,\dd y\ \le\ 4G_NS(X)-F(\mathsf X_a,\mathsf T_a)\ \le\ 0.51\int w|r_q|^2\,\dd z\,\dd y .\]\end{proposition}
+\begin{proof}\emph{Upper bound.} Let $\Sigma$: $t=\hat{\mathsf T}(z,y,x)$ be any complete achronal slice through $\partial X$. The timelike hypersurface $\{x=\mathsf X_a(z,y)\}$ meets it in the graph with the functions $\mathsf X_a$ and $\mathsf T'(z,y)=\hat{\mathsf T}(z,y,\mathsf X_a(z,y))$. This surface bounds $\{x>\mathsf X_a\}$ in $\Sigma$, so it is allowed. As $\Sigma$ is achronal, $\rho^2(p,\nabla\mathsf T')\ge0$ almost everywhere. Comparison with the point of $\partial X$ over $y$ gives $|\mathsf T'-\mathsf T_a(0,y)|\le2z$, so $\tau=\mathsf T'-\mathsf T_a$ satisfies $|\tau|\le3z$. By (b), with $c=(1+|p|^2)^{-1/2}\ge0.9999$,
+\begin{equation}\label{up}D_\kappa:=\int_{\Hk}w\,[\rho(p,\nabla\mathsf T')-\rho(p,q)]\le\int_{\Hk}w\Bigl[-q\cdot\nabla\tau+r_q\cdot\nabla\tau-\frac c2|\nabla\tau|^2\Bigr].\end{equation}
+Since $\nabla\cdot(wq)=0$, the first term is a boundary term: $\int_{\Hk}w\,q\cdot\nabla\tau=\beta(\kappa):=\oint_{\partial\Hk}w\,\tau\,q\cdot\nu\,\dd l$. We show that it does not matter. Write $w\tau\,\dd l=(\tau/z)\,\dd l_{\rm hyp}$ and fix $Y_0$ larger than $|y|$ on all supports. Outside the lower arc $\{|y|\le Y_0,\ z\simeq\kappa(1+y^2)/2\}$ of $\partial\Hk$ we have $|q|\le Cs^{-2}=C\kappa^2$, so this part is at most $C\kappa^2\cdot3\cdot2\pi/\kappa\to0$. On the lower arc $\nu=-e_z+O(\kappa)$ and $|q_z|\le Cz$ by \eqref{b2}, so $|q\cdot\nu|\le C\kappa$ and this part is at most $(C/\kappa)\int_{|y|<Y_0}|\tau|\,\dd y$. This is bounded because $|\tau|\le3z$. If $\int w|\nabla\tau|^2<\infty$ then, as $\tau=0$ at $z=0$,
+\begin{equation}\label{bd}\frac C\kappa\int_{|y|<Y_0}|\tau|\,\dd y\le\frac C\kappa\iint_{z<C\kappa}|\tau_z|\le\frac C\kappa\Bigl(\iint_{z<C\kappa}w|\nabla\tau|^2\Bigr)^{1/2}\bigl(C\kappa^3\bigr)^{1/2}\longrightarrow0 .\end{equation}
+If $\int w|\nabla\tau|^2=\infty$, then $D_\kappa\to-\infty$, because $\beta(\kappa)$ is bounded and $\int w|r_q|^2$ is finite. Otherwise $\limsup D_\kappa\le\int w(|r_q||\nabla\tau|-\frac c2|\nabla\tau|^2)\le\frac1{2c}\int w|r_q|^2$. So on every slice $\inf_m\Ac(m)\le F(\mathsf X_a,\mathsf T_a)+0.51\int w|r_q|^2$.
+
+\emph{Lower bound.} Take the slice $\Sigma_a$: $t=\mathsf T_a(z,y)$ for all $x$. As $|q|\le\frac1{100}$ it is a spacelike slice through $\partial X$, and \emph{translations in $x$ are isometries of it}. The area of a surface in $\Sigma_a$ with conormal $\nu$ has a density $n(\nu)$ that is a norm and does not depend on $x$, and $n(-P,1)=w\,\rho(P,q)$. Let $m=\partial r$ be allowed, and let
+\[\mathsf X_r(z,y)=\mathsf X_a-\int(1_r-1_{x>\mathsf X_a})\,\dd x,\qquad\xi=\mathsf X_r-\mathsf X_a,\qquad|\xi|\le\Lambda'z .\]
+If we integrate the vector measure $D1_r$ along $x$, we get $(-D\mathsf X_r,1)$, and by the triangle inequality for $n$ (Jensen's inequality for measures)
+\[\operatorname{Area}(m\cap B_\kappa)\ge\int_{\Hk}n(-D\mathsf X_r,1).\]
+So $m$ may be replaced by the graph of $\mathsf X_r$, a function of bounded variation. Let $\pi$ be the absolutely continuous part of $D\xi$ and $\pi_s$ the singular part; the latter enters with a density of at least $0.99\,w|\pi_s|$. For fixed $q$ write $\rho=\alpha(1+|M^{1/2}p|^2)^{1/2}$ with $\alpha=(1-|q|^2)^{1/2}$ and $M\ge1$. From $(1+|a|^2)(1+|b|^2)-(1+a\cdot b)^2\ge|a-b|^2$ we get
+\[\rho(p+\pi)-\rho(p)-\rho_p\cdot\pi\ge\frac{c_1|\pi|^2}{a_0+|\pi|},\qquad a_0=\rho/\alpha,\quad c_1=\alpha/(2a_0^2),\]
+where $a_0$ is within $10^{-3}$ of $1$ and $c_1$ within $10^{-3}$ of $\half$. Again $\int_{\Hk}w\,p\cdot D\xi$ is a boundary term, for almost every $\kappa$, which is enough because areas are monotone in $\kappa$. Suppose that $\int w\frac{|\pi|^2}{1+|\pi|}+\int w|\pi_s|$ is finite. Then it tends to zero: where $|\pi|\le1$ use \eqref{bd}, and where $|\pi|>1$, and for $\pi_s$, use $\kappa^{-1}\iint_{z<C\kappa}|\pi|\le C\kappa\iint_{z<C\kappa}w|\pi|$. If the integral is infinite, the difference of areas tends to $+\infty$. The singular part contributes at least $\int w(0.99-|p|)|\pi_s|\ge0$. Hence
+\[\liminf_{\kappa\to0}\Bigl[\operatorname{Area}(m\cap B_\kappa)-\int_{\Hk}w\,\rho(p,q)\Bigr]\ge-\int w\,\sup_{h\ge0}\Bigl[|r_p|h-\frac{c_1h^2}{a_0+h}\Bigr]\ge-0.51\int w|r_p|^2 .\]
+The bracket is negative for $h>|r_p|a_0/(c_1-|r_p|)$, and $|r_p|\le10^{-6}$ by \eqref{res}, which gives the last step. So $\inf_m\Ac(m)\ge F(\mathsf X_a,\mathsf T_a)-0.51\int w|r_p|^2$ on $\Sigma_a$, and the supremum over all slices is at least this.\end{proof}
+
+\emph{Expansion of $F$.} By \eqref{area2}, $\rho^2=(1-\half\Pi)^2-\frac14m_0^2$. So $\rho=1-\half\Pi-\frac18m_0^2+\epsilon$ with $|\epsilon|\le\frac1{16}m_0^3(1+m_0)$. Together with \eqref{res} and $2m_0\le|\nabla\mathsf U_a|^2+|\nabla\mathsf V_a|^2$ Proposition~\ref{P} becomes
+\begin{multline}\label{S4}\Bigl|4G_NS(X)+\frac12\int w\,\nabla\mathsf U_a\cdot\nabla\mathsf V_a+\frac18\int w\,|\nabla\mathsf U_a|^2|\nabla\mathsf V_a|^2\Bigr|\\\le0.165\int w\,|\nabla\mathsf U_a|^2|\nabla\mathsf V_a|^2\bigl(|\nabla\mathsf U_a|^2+|\nabla\mathsf V_a|^2\bigr).\end{multline}
+
+\section{The combination $\QE$}\label{comb}
+Insert \eqref{cuts} into \eqref{S4} and use \eqref{q}. The extensions are linear in the data; write $U_B,U_C,U_A,U_D$ for those of $b,c,a,d$.
+
+\emph{Quadratic part.} The products $(1-x_B)x_A$, \dots\ of $-\half\int w\nabla\mathsf U_a\cdot\nabla\mathsf V_a$ have $q=0$, and so have the terms with $\eta^2$. The products $(1-x_B)x_C$, $(1-x_C)x_B$, $(1-x_A)x_D$, $(1-x_D)x_A$ have $q=+1$ and carry one factor $\eta$. With \eqref{b4} the sum is $-\eta\delta^2\int w(\nabla U_B\cdot\nabla U_C+\nabla U_A\cdot\nabla U_D)=c_2\,\eta\,\delta^2$.
+
+\emph{Quartic part at $\eta=0$.} $|\nabla\mathsf U_a|^2|\nabla\mathsf V_a|^2$ contains $(1-x_B)(1-x_C)x_Ax_D$ with the coefficient $4\delta^4(\nabla U_B\cdot\nabla U_C)(\nabla U_A\cdot\nabla U_D)$, and $q=-1+1+1+0=1$ on it. All its other products have $q=0$. So the quartic part is $-c_4\delta^4$ with
+\begin{equation}\label{c4}c_4=\frac12\int w\,(\nabla U_B\cdot\nabla U_C)(\nabla U_A\cdot\nabla U_D)\,\dd z\,\dd y .\end{equation}
+
+\emph{Terms with $\eta$, and the error.} Let $a_0=|\nabla U_B|+|\nabla U_C|$, $b_0=|\nabla U_A|+|\nabla U_D|$, $\Theta=\sum|\nabla U_P||\nabla U_Q|$ over ordered pairs $P\ne Q$, and
+\[e=\int w\,a_0^2b_0^2(a_0^2+b_0^2)\,\dd z\,\dd y,\qquad L_0=\int w\,\Theta^2\,\dd z\,\dd y .\]
+Both are finite by \eqref{b5}. As $x_P(1-x_P)=0$, no party occurs in both factors of $m_0$. So $m_0/\delta^2$ differs from its value $m_{00}\le\half\Theta$ at $\eta=0$ by at most $2\eta\Theta$, and $|m_0^2-\delta^4m_{00}^2|\le6\eta\delta^4\Theta^2$. Summing over the ten surfaces we get, as long as $2g_0\delta(1+\eta)\le\frac1{100}$,
+\begin{equation}\label{final}\bigl|4G_N\QE+c_4\delta^4-c_2\,\eta\,\delta^2\bigr|\le1.65\,\delta^6(1+\eta)^2\bigl(e+48g_0^2\eta L_0\bigr)+10\,\eta L_0\,\delta^4 .\end{equation}
+This is \eqref{main}. It holds for disjoint bumps in any order.
+
+\section{The coefficient and its sign}\label{sign}
+\paragraph{Shear form.} If $Lf=Lg=0$, then $L(fg)=2\nabla f\cdot\nabla g$ and
+\begin{equation}\label{bochner}L(\nabla f\cdot\nabla g)=2\,\sg[f]{:}\sg[g],\qquad\sg=\text{trace-free part of the matrix of second derivatives}.\end{equation}
+Indeed $Lf_y=0$, $Lf_z=-2z^{-2}f_z$, the trace of the second derivatives of $f$ is $\frac2zf_z$, and the terms $\pm4z^{-2}f_zg_z$ cancel. Green's identity for $L$, with $\nabla U_B\cdot\nabla U_C=O(z^2)$ and $U_AU_D=O(z^3)$ at the boundary, gives $\int w(\nabla U_B\cdot\nabla U_C)(\nabla U_A\cdot\nabla U_D)=\int w\,U_AU_D\,\sg[U_B]{:}\sg[U_C]$. The same steps give \eqref{shear}. For a displacement common to all regions the corresponding formula is \cite[eqs.~(3.53), (3.54)]{BF}.
+
+For point sources let $\varrho_i=z/(z^2+(y-y_i)^2)$, so that $\mathcal P=\frac2\pi z\varrho_i^2$. The components $\half(f_{zz}-f_{yy})$, $f_{zy}$ of $\sg$ for $f=z^3r^{-4}$ are $3zr^{-4}(\cos4\theta,-\sin4\theta)$, where $\theta$ is the angle between the vertical and the line to the source. So
+\begin{equation}\label{J}c_4=\frac{144}{\pi^4}\iiiint a\,b\,c\,d\;\mathcal J,\qquad\mathcal J=\int_{\Hh}\varrho_A^2\varrho_D^2\,\varrho_B^2\varrho_C^2\cos4\vartheta\;\dd\mu,\end{equation}
+where $\vartheta$ is the angle at which the segment $y_By_C$ is seen from $(z,y)$.
+
+\paragraph{Geodesic coordinates.} Let $Q$ be the hyperbolic sine of the signed distance from the geodesic of $\Hh$ with the ends $y_B,y_C$. Then $\sin^2\vartheta=\varrho_B\varrho_C(y_B-y_C)^2=1/(1+Q^2)$. (The first equality is the area of a triangle. In the second both sides are invariant under isometries, and for $y_B=0$, $y_C\to\infty$ both are the squared sine of the polar angle.) Therefore
+\[\varrho_B^2\varrho_C^2\cos4\vartheta=|y_B-y_C|^{-4}F(Q),\quad F(Q)=\operatorname{Re}(1-iQ)^{-4};\qquad\varrho_A^2\varrho_D^2=|y_A-y_D|^{-4}(1+Q'^2)^{-2},\]
+with $Q'$ for the geodesic with the ends $y_A,y_D$. \emph{In the interlaced order the two geodesics cross.} The order is used only here: it makes $e$ and $e'$ below unit vectors of a Euclidean plane. In hyperboloid coordinates $Y\in\R^2$ centred at the crossing point, $Q=Y\cdot e$ and $Q'=Y\cdot e'$ with unit vectors, $e\cdot e'=\sin\varphi$, where $\varphi$ is the crossing angle minus a right angle, and $\dd\mu=(1+|Y|^2)^{-1/2}\dd^2Y$. Hence
+\begin{equation}\label{K}\mathcal J=\frac{K(\varphi)}{|y_B-y_C|^4|y_A-y_D|^4},\qquad K(\varphi)=\int_{\R^2}\frac{F(Y\cdot e)}{(1+(Y\cdot e')^2)^2}\,\frac{\dd^2Y}{(1+|Y|^2)^{1/2}} .\end{equation}
+
+\paragraph{Positivity.} The three factors have nonnegative Fourier transforms:
+\[\int F(Q)e^{ikQ}\dd Q=\frac\pi6|k|^3e^{-|k|},\qquad\int\frac{e^{ikQ}\dd Q}{(1+Q^2)^2}=\frac\pi2(1+|k|)e^{-|k|},\qquad\frac1{\sqrt{1+|Y|^2}}=\frac1{2\pi}\int_{\R^2}e^{il\cdot Y}\frac{e^{-|l|}}{|l|}\,\dd^2l .\]
+The first follows from $\int_0^\infty k^3e^{-k(1-iQ)}\dd k=6(1-iQ)^{-4}$. The last integral converges absolutely and $F(Y\cdot e)(1+(Y\cdot e')^2)^{-2}$ is integrable, so we may exchange the integrals. With $l=ke+k'e'$ we have $\dd^2Y\,\dd^2l=\dd Q\,\dd Q'\,\dd k\,\dd k'$ and
+\begin{equation}\label{pos}K(\varphi)=\frac\pi{24}\iint_{\R^2}|k|^3(1+|k'|)\,e^{-|k|-|k'|}\,\frac{e^{-|l|}}{|l|}\,\dd k\,\dd k'\ >\ 0,\qquad|l|^2=k^2+k'^2+2kk'\sin\varphi .\end{equation}
+The function $e^{-\sqrt\zeta}/\sqrt\zeta$ is convex in $\zeta$. If we pair $k'$ with $-k'$, we see that $K(\varphi)\ge K(0)$ and that $K$ grows with $|\sin\varphi|$.
+
+\paragraph{Value.} At $\varphi=0$ the radial integral in \eqref{pos} is elementary, and with $\theta=2\arctan t$
+\[K(0)=\pi\int_0^{\pi/2}\frac{\cos^3\theta\,(1+\cos\theta+5\sin\theta)}{(1+\cos\theta+\sin\theta)^5}\,\dd\theta=\frac\pi8\int_0^1\frac{(1-t)^3(1+5t)}{(1+t)^2}\,\dd t=\pi\Bigl(11\ln2-\frac{91}{12}\Bigr)=0.12970\ldots\]
+Since $\iiiint abcd\,|y_B-y_C|^{-4}|y_A-y_D|^{-4}=\br bc\br ad$, this gives $c_4\ge\frac{144}{\pi^4}K(0)\br bc\br ad$, which is \eqref{c4bound}. For general $\varphi$, with $m_\pm=(1\pm\sin2\theta\sin\varphi)^{1/2}$ and $a_\pm=\cos\theta+\sin\theta+m_\pm$,
+\begin{equation}\label{Kint}K(\varphi)=\frac\pi2\int_0^{\pi/2}\cos^3\theta\,\sum_\pm\frac{a_\pm+4\sin\theta}{m_\pm\,a_\pm^5}\,\dd\theta .\end{equation}
+In terms of the cross-ratio $T=\frac{(y_A-y_B)(y_C-y_D)}{(y_A-y_D)(y_C-y_B)}$, which lies in $(0,1)$ in the interlaced order and is $\half(1-\sin\varphi)$ up to the sign of $\varphi$, we find
+\begin{equation}\label{closed}K=-\frac\pi{192}\Bigl[\frac{(9+15T)\ln T^2}{(1-T)^5}+\frac{(24-15T)\ln(1-T)^2}{T^5}+\frac{48-198T+313T^2-230T^3+115T^4}{T^4(1-T)^4}\Bigr].\end{equation}
+This closed form was found by residues in exact rational arithmetic at $19$ values of $T$ and interpolation with spare points. We have not written a proof that the degrees are as assumed, and no theorem uses it. It agrees with \eqref{Kint} in all digits computed. It also holds in the other orders, see Section~\ref{other}.
+
+\section{Proof of Theorem \ref{T1}}\label{proof1}
+Here $\mu=\int\beta=\frac{256}{315}$, $\sup|\beta'|=8(1/7)^{1/2}(6/7)^3=1.9042$ and $g_0\le2.2574$. The integrals of the bumps are $m_A=m_C=\frac1{25}\mu$ and $m_B=m_D=\frac{36}{25}\mu$.
+
+\emph{Lower bound for $c_4$.} The function $y^{-4}$ is convex, and the centres of $b$ and $c$, and of $a$ and $d$, have the distance $7$. By Jensen's inequality $\br bc=\br ad\ge\frac{36}{625}\mu^27^{-4}\ge1.584\pot{-5}$, so $c_4\ge4.81\pot{-11}$.
+
+\emph{Upper bound for $c_2$.} The distances are at least $5.6$, so $c_2\le\frac{12}\pi\frac{36}{625}\mu^2\,5.6^{-4}\le1.48\pot{-4}$.
+
+\emph{Upper bound for $e$.} Let $R_P$ be the distance to $(0,y_P)$. By \eqref{b3}, $|\nabla U_P|\le0.1963\,z^2R_P^{-4}$ for $P=A,C$ and $R_P\ge0.8$, and $|\nabla U_P|\le17.25\,z^2R_P^{-4}$ for $P=B,D$ and $R_P\ge3$. The four half-discs $\{R_A<0.8\}$, $\{R_C<0.8\}$, $\{R_B<3\}$, $\{R_D<3\}$ are disjoint, and in its own half-disc we use $|\nabla U_P|\le g_0$. By the reflection symmetry $e=2\int w\,a_0^4b_0^2$. On a half-disc of radius $R$ one has $\int z^2=\frac\pi8R^4$ and $\int z^6=\frac{5\pi}{128}R^8$. This gives the following contributions to $\int w\,a_0^4b_0^2$. In the half-disc of $C$: $a_0\le2.265$, $b_0\le0.151z^2$, contribution at most $0.097$. In that of $B$: $a_0\le2.265$, $b_0\le0.015z^2$, at most $0.19$. In those of $A$ and $D$ the factor $z^{8}$ of $a_0^4$ appears, and the contributions are at most $10^{-4}$ and $3\pot{-4}$. Outside the four half-discs $a_0^4b_0^2\le16\sum_{P\in\{B,C\},Q\in\{A,D\}}|\nabla U_P|^4|\nabla U_Q|^2$. With $\int_0^\pi\sin^{10}=\frac{63\pi}{256}$ the four pairs $CA$, $CD$, $BA$, $BD$ contribute at most $0.003$, $0.001$, $0.20$ and $0.64$. (For $BA$ split at $R_A=2.5$ and for $BD$ at $R_D=6$.) The sum is at most $1.14$, so $e\le2.3$.
+
+\emph{Upper bound for $L_0$.} At each point at most one party is in its own half-disc, and for every other party $|\nabla U_Q|\le0.48z^2$. So $\Theta\le12\,g_0\cdot0.48\,z^2\le13.1z^2$. At distance $r\ge12$ from the origin also $\Theta\le9.2\pot5z^4r^{-8}$. Hence $L_0\le1.41\pot6$.
+
+\emph{Sum.} Let $\delta\le10^{-6}$ and $\eta\le10^{-7}\delta^2$, so $\eta\le10^{-19}$. By \eqref{final}, in units of $10^{-11}\delta^4$, $4G_N\QE$ is at most
+\[-4.81\ (c_4)\ +1.48\ (c_2)\ +0.38\ (1.65\,e\,\delta^2)\ +0.15\ (10\,\eta L_0)\ +0.01\ <\ -2 .\]
+The smallness condition $2g_0\delta(1+\eta)\le\frac1{100}$ holds, and Theorem~\ref{T1} is proved.\qed
+
+\begin{remark} The bounds for $e$ and $L_0$ are very crude. Upper sums of the bounds \eqref{b1}, \eqref{b3} over a grid of cells, computed in floating point arithmetic, give $e\le6.2\pot{-5}$ and $L_0\le1.7\pot{-4}$. With these numbers the violation follows for $\delta\le3\pot{-4}$. In ball arithmetic $c_4$ lies between $5.0886\pot{-11}$ and $5.4106\pot{-11}$, and $c_2=6.2227\pot{-5}$, so $c_4/c_2\ge8.17\pot{-7}$. The small numbers come from the choice of narrow bumps.\end{remark}
+
+\section{Existence of the surfaces, and the HRT formula}\label{hrt}
+\subsection{Existence and regularity}
+For $z_0>0$, $y_0\in\R$ put $\Phi(\zeta,\chi)=(z_0\zeta,y_0+z_0\chi)$ on the box $\Omega=\{\half<\zeta<2,|\chi|<1\}$. For $0<\alpha<1$ and $j=0,1,2$ let $\norm g_{j,\alpha;\mu}=\sup_{z_0,y_0}s(z_0,y_0)^\mu\norm{g\circ\Phi}_{C^{j,\alpha}(\Omega)}$. Write $\mathsf U=\mathsf U_a+zf$, $\mathsf V=\mathsf V_a+zg$. Then $L(zf)=z^{-1}(\Delta-2)f$, where $\Delta=z^2(\partial_z^2+\partial_y^2)$ is the Laplace operator of $\Hh$. Its exponents at the boundary for $\Delta-2$ are $-1$ and $2$; the weight $\frac32$ lies between them.
+\begin{lemma}\label{lin} If $\norm h_{0,\alpha;3/2}<\infty$, there is exactly one $f$ with $(\Delta-2)f=h$ that tends to zero at infinity of $\Hh$, and $\norm f_{2,\alpha;3/2}\le C\norm h_{0,\alpha;3/2}$.\end{lemma}
+\begin{proof} As $\Delta s=2s$ and $|\nabla s|^2_{\Hh}=s^2-1$, we have $(-\Delta+2)s^{-3/2}=\frac54s^{-3/2}+\frac{15}4s^{-7/2}\ge\frac54s^{-3/2}$. This is a barrier on all of $\Hh$. Solve the Dirichlet problem on the discs $s<R$. The maximum principle gives $|f_R|\le\frac45\norm h\,s^{-3/2}$. Interior Schauder estimates \cite{GT}, from a larger box, which finitely many boxes cover and on which $s$ changes by a bounded factor, to $\Omega$, give a limit and the bound; the operator is $\zeta^2(\partial_\zeta^2+\partial_\chi^2)-2$ for all $z_0,y_0$. The difference of two solutions tends to zero at infinity and vanishes by the maximum principle.\end{proof}
+Stationarity of $\int w\rho$ under $\mathsf V$ and $\mathsf U$ means $\nabla\cdot(w(\nabla\mathsf U+N^{\mathsf U}))=0$ and $\nabla\cdot(w(\nabla\mathsf V+N^{\mathsf V}))=0$, where
+\[N^{\mathsf U}=\Bigl(\frac1\rho-1\Bigr)\nabla\mathsf U+\frac J{2\rho}(-\mathsf U_y,\mathsf U_z)\]
+and $N^{\mathsf V}$ is the same with $\mathsf U,\mathsf V$ exchanged and $J$ replaced by $-J$. So $N^{\mathsf U}=\mathcal N_1(\nabla\mathsf U\otimes\nabla\mathsf V)\nabla\mathsf U$ with $\mathcal N_1$ analytic and $\mathcal N_1(0)=0$, and similarly $N^{\mathsf V}$. In terms of $f,g$ the equations are
+\begin{equation}\label{fix}(\Delta-2)f=-\bigl(z\,\partial_iN^{\mathsf U}_i-2N^{\mathsf U}_z\bigr),\qquad\text{and the same for }g\text{ with }N^{\mathsf V}.\end{equation}
+\begin{proposition}\label{exist} There is $\delta_0>0$, which depends on the bumps but not on $\eta\in[0,1]$, such that for $\delta\le\delta_0$ each edge \eqref{cuts} bounds an extremal surface $\gamma_X$: $\mathsf U=\mathsf U_a+\phi$, $\mathsf V=\mathsf V_a+\psi$ with $|\phi|+|\psi|\le C\delta^3zs^{-3/2}$ and $|\nabla\phi|+|\nabla\psi|\le C\delta^3s^{-3/2}$. It is unique among those with $\norm f_{2,\alpha;3/2},\norm g_{2,\alpha;3/2}\le\delta$. It is smooth inside and $C^2$ up to the boundary, and meets the boundary orthogonally.\end{proposition}
+\begin{proof} By \eqref{b5} the norms $\norm{\nabla\mathsf U_a}_{1,\alpha;0}$ and $\norm{\nabla\mathsf V_a}_{1,\alpha;0}$ are at most $C\delta$. By \eqref{cuts} the supports of $u_0$ and $v_0$ are disjoint, and so $\norm{\nabla\mathsf U_a\otimes\nabla\mathsf V_a}_{1,\alpha;2}\le C\delta^2$, uniformly in $\eta$. Also $\norm{\nabla(zf)}_{1,\alpha;3/2}\le C\norm f_{2,\alpha;3/2}$. So for $\norm f,\norm g\le\delta$ the right side of \eqref{fix} is at most $C\delta^3$ in the norm $\norm\cdot_{0,\alpha;3/2}$ and is Lipschitz in $(f,g)$ with constant $C\delta^2$. Lemma~\ref{lin} and the contraction principle give the solution. Near the boundary $\mathsf U-u_0$ and $\mathsf V-v_0$ are $O(z^2)$ by \eqref{b2} and the bound for $\phi,\psi$. The second derivatives of $\mathsf U_a,\mathsf V_a$ are continuous up to $z=0$, and those of $\phi=zf$, $\psi=zg$ are $O(z^{1/2})$.\end{proof}
+
+\subsection{The surfaces are the HRT surfaces}
+\emph{Maximin.} Let $\gamma_X$ be the graph of $(\mathsf X_X,\mathsf T_X)$; $|\nabla\mathsf T_X|<1$. We repeat the proof of Proposition~\ref{P} with $(\mathsf X_X,\mathsf T_X)$ in place of $(\mathsf X_a,\mathsf T_a)$ and with the vector fields $w\rho_p$, $w\rho_q$, which are now divergence-free, in place of $wp$ and $-wq$. So there are no error terms $r_p,r_q$. The boundary terms vanish as before, since $|\rho_p\cdot\nu|$ and $|\rho_q\cdot\nu|$ are at most $C\kappa$ on the lower arc and at most $C\kappa^{3/2}$ elsewhere. Hence
+\begin{equation}\label{exact}4G_NS(X)=\Ac(\gamma_X).\end{equation}
+In geometric terms: the slice $t=\mathsf T_X(z,y)$ is foliated by the translates of $\gamma_X$ in the direction $x$, which are minimal in it, so $\gamma_X$ has least area there.
+
+\emph{Least area among extremal surfaces.} Let $\gamma'$ be an extremal surface with boundary $\partial X$ that is $C^2$ up to the conformal boundary, including the point at infinity of the edge, and let $r'$ be a hypersurface between $\gamma'$ and $X$, spacelike up to the boundary. This is the usual homology condition. In the metric $z^2\dd s^2$ the equation of $\gamma'$ is $\mathsf H+2z^{-1}(\nabla z)^\perp=0$ with the mean curvature vector $\mathsf H$, so $(\nabla z)^\perp=0$ at $z=0$: $\gamma'$ meets the boundary orthogonally. It need not be a graph, or connected, or close to $\gamma_X$. We show $\Ac(\gamma')\ge\Ac(\gamma_X)$. Let $\Sigma_X$ be the slice $t=\mathsf T_X$, let $K$ be the set of its points in $J^+(r')\cup J^-(r')$, and let $m$ be the boundary of $K$ in $\Sigma_X$.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Let $p\in m$ lie on the boundary of $J^+(r')$; the other case is the same. Null geodesics are straight lines of the patch, so $p$ is joined by a null segment $k$ to a point $p'$ of the closure of $r'$, and no point of $r'$ is timelike to $p$. The point $p'$ is not on $\partial X$, because $\Sigma_X$ is uniformly spacelike and has $\partial X$ on its boundary. It is not in the interior of the boundary part $X'$ of the closure of $r'$. Indeed $k_z>0$ there, so the boundary part of $k$ is timelike. If it is not normal to $X'$, a small move of $p'$ along $X'$ makes the interval to $p$ timelike. If it is, $k=k_z(e_z+n)$ with the unit normal $n$ of $X'$, and a move along a tangent direction $e_z+\tau n$ of $r'$, $|\tau|<1$, does. Finally let $p'$ be an interior point of $r'$. If $p=p'$, all points near $p$ lie in $J^+(r')\cup J^-(r')$, so $p$ is an interior point of $K$ and not in $m$. If $p\ne p'$, the null vector $k$ is not orthogonal to the spacelike tangent space of $r'$, so $k\cdot e>0$ for some tangent vector $e$, and $(k-\varepsilon e)^2=-2\varepsilon\,k\cdot e+O(\varepsilon^2)<0$ for small $\varepsilon>0$: some point of $r'$ is timelike to $p$, a contradiction. So $p'$ is on $\gamma'$, and $k$ is an outgoing null normal of $\gamma'$ without focal point before $p$, or $p=p'$.
+\item The expansion $\theta$ of these normals is zero on $\gamma'$, and $\dot\theta=-\half\theta^2-|\text{shear}|^2\le0$ since the Ricci tensor vanishes on null vectors. So the map from $\gamma'$ to $m$ along them does not increase area. A point of $\gamma'$ reaches $\Sigma_X$ along at most one of its two outgoing normals, because $\Sigma_X$ is strictly spacelike. So $m$ is covered by an image, with no larger area, of a part of $\gamma'$.
+\item Both surfaces leave the edge orthogonally, so the distance in $t$ of $\gamma'$ from $\Sigma_X$ is $O(z^2)$, the segments have length $O(z^2)$ and $k_z=O(z)|k|$. So on them $z$ changes by $O(z^3)$ and $s$ by a factor $1+O(\kappa^2)$ near the cutoff. The part of $\gamma'$ with $(1-C\kappa^2)/\kappa\le s\le1/\kappa$ has area $O(\kappa)$. So $\operatorname{Area}(m\cap B_\kappa)\le\operatorname{Area}(\gamma'\cap B_\kappa)+O(\kappa)$.
+\item $m$ bounds $K$ and has distance $O(z^2)$ from the edge, so it is an allowed surface in $\Sigma_X$. By the first part of this subsection its regulated area is at least that of $\gamma_X$.\qed
+\end{enumerate}
+If $\Sigma_X$ is replaced by the slice $\Sigma_a$ of Section~\ref{two}, the same steps show under the assumptions of Theorem~\ref{T1} that every such $\gamma'$ has $\Ac(\gamma')\ge F(\mathsf X_a,\mathsf T_a)-0.51\int w|r_p|^2$, without the condition $\delta\le\delta_0$. What is missing for an explicit $\delta$ is only the existence of an extremal graph with $|\nabla\mathsf T|<1$. Near $y=\infty$ one uses the isometry $(z,y,x,t)\to(z,y,x,t)/(z^2+y^2+x^2-t^2)$, which maps the end of the edge to a straight piece.
+
+\emph{Other cutoffs.} Let the cutoff be $\zeta>\kappa$ with $\zeta=ze^\omega$ and $\omega$ smooth up to the boundary. Near $I_P$ two of the ten surfaces with the same $x_P$ differ by $O(z^{5/2})$ in $(u,v)$. So their cutoff heights $z_X(y)$ differ by $O(\kappa^{7/2})$ and the values $1/z_X$ by $O(\kappa^{3/2})$, while $\rho-1=O(z^{3/2})$. By \eqref{q} the surfaces with $x_P=0$ and those with $x_P=1$ cancel in number separately. So $\QE$ changes by $O(\kappa^{1/2})\to0$. In particular an isometry that maps the line $x=t=0$ to a circle leaves $\QE$ unchanged. This completes the proof of Theorem~\ref{T2}, with \eqref{final} and Section~\ref{sign}.\qed
+
+\section{Numerical computations at finite displacement}\label{num}
+The computations of this section are floating point computations without rigorous error bounds. They are independent of the proof, and they show what the proof does not: the violation for lenses of ordinary size.
+
+\paragraph{Layouts.} Here the base line is $u=v=0$, and the displaced arcs are $(u,v)=(-hp,\eta hp)$ for $p=b,c$ and $(\eta hp,-hp)$ for $p=a,d$. All arcs lie on the slice $t=-k|x|$. This differs from \eqref{cuts} only by terms of order $\eta h$, and \eqref{main} holds with the same $c_2,c_4$ and $h$ for $\delta$.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{square}: with $y=\tan(\theta/2)$ let $p=\frac{1+y^2}2\beta\bigl((\theta-\theta_P)/40^\circ\bigr)$, $\theta_B=45^\circ$, $\theta_A=135^\circ$, $\theta_C=225^\circ$, $\theta_D=315^\circ$. After an isometry these are four equal lenses on the unit circle, of height $h$ to leading order, in the interlaced order.
+\item \emph{near}: $p=\beta((y-y_P)/h_P)$ with $y_{B,C}=\mp0.05$, $h_{B,C}=0.045$, $y_{A,D}=\pm1.7$, $h_{A,D}=1.2$. Not interlaced, but $B$ and $C$ are close.
+\item \emph{nested}: as square, with $\theta_B=315^\circ$, $\theta_C=45^\circ$, $\theta_A=135^\circ$, $\theta_D=225^\circ$. A control: here $c_4<0$ and no violation is expected.
+\end{itemize}
+
+\paragraph{Solvers.} They differ in chart, unknown functions, functional and cutoff, and share no code.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[S] Surface as a graph over the unit hemisphere, two unknown functions, Fourier series times polynomials, iteration with acceleration; the length divergence is removed by an exact formula. Up to $4096$ points on the circle.
+\item[F] Half-plane, quadratic finite elements on a graded mesh, Newton iteration, sparse direct solver; four meshes, each with halved elements.
+\item[T] Null coordinates over $\Hh$ in global coordinates. The quadratic part of the area is removed analytically and given by a convergent sum over Fourier modes, so at $\eta=0$ there is no cutoff at all.
+\end{itemize}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{llllll}
+layout & $h$ & $\eta$ & S & F & T\\\hline
+square & $0.15$ & $0$ & $-4.1776(20)\pot{-8}$ & $-4.177(26)\pot{-8}$ & $-4.17750\pot{-8}$\\
+square & $0.30$ & $0$ & $-5.3118(2)\pot{-7}$ & $-5.310(42)\pot{-7}$ & $-5.31181\pot{-7}$\\
+square & $0.30$ & $10^{-5}$ & $\mathbf{-4.5871(2)\pot{-7}}$ & --- & $\mathbf{-4.58712\pot{-7}}$\\
+square & $0.30$ & $2\pot{-5}$ & $\mathbf{-3.8625(2)\pot{-7}}$ & $\mathbf{-3.861(42)\pot{-7}}$ & $\mathbf{-3.86244\pot{-7}}$\\
+square & $0.30$ & $2\pot{-4}$ & $+9.1817(2)\pot{-7}$ & --- & $+9.18176\pot{-7}$\\
+square & $0.45$ & $0$ & $-1.62019(2)\pot{-6}$ & $-1.619(21)\pot{-6}$ & $-1.62017\pot{-6}$\\
+square & $0.45$ & $10^{-5}$ & $\mathbf{-1.45713(2)\pot{-6}}$ & --- & ---\\
+square & $0.45$ & $2\pot{-5}$ & $\mathbf{-1.29409(2)\pot{-6}}$ & $\mathbf{-1.293(21)\pot{-6}}$ & ---\\
+square & $0.45$ & $1$ & $+1.398(5)\pot{-2}$ & --- & ---\\
+near & $0.20$ & $0$ & $-2.67(13)\pot{-8}$ & $-2.665(16)\pot{-8}$ & $-2.66522\pot{-8}$\\
+near & $0.20$ & $4\pot{-9}$ & $\mathbf{-2.02(13)\pot{-8}}$ & $\mathbf{-2.017(17)\pot{-8}}$ & ---\\
+nested & $0.30$ & $0$ & $+3.178883(20)\pot{-6}$ & $+3.1790(40)\pot{-6}$ & $+3.17888\pot{-6}$\\
+\end{tabular}
+\caption{$4G_N\QE$ from three solvers. The numbers in brackets are estimated errors of the last digits; for S we use $2\pot{-11}$ on square and nested, larger than the change in the last refinement. The values of T do not change in the digits shown when its grid is refined, where this was tested ($h=0.3$ and $0.45$). Bold: strictly spacelike regions that violate \eqref{Qfull}.}\label{tab}
+\end{table}
+
+\paragraph{Results.} Table~\ref{tab} contains the values. For $h=0.3$ the violation holds for $0<\eta<7.3\pot{-5}$, for $h=0.45$ for $0<\eta<9.9\pot{-5}$. The value at $\eta=2\pot{-5}$, $h=0.3$ comes from the finite parts of ten areas, for S (with the length divergence removed):
+\begin{center}\small\begin{tabular}{llllll}
+$ABE$ & $-6.273577510080$ & $ACE$ & $-6.273577523669$ & $ADE$ & $-6.244747540156$\\ $BDE$ & $-6.273577523670$ & $CDE$ & $-6.273577511100$ & $ABDE$ & $-6.263967978335$\\ $ACDE$ & $-6.263967979290$ & $BCE$ & $-6.283185307180$ & $AE$ & $-6.263967978334$\\ $DE$ & $-6.263967979289$&&&&\\
+\end{tabular}\end{center}
+
+\emph{Comparison with \eqref{main}.} For square the integral \eqref{c4} gives $c_4=8.840248\pot{-5}$, and \eqref{J}, \eqref{K}, \eqref{Kint} give the same digits. The values of $\QE/h^4$ at $h=0.15,0.3,0.45$, fitted in powers of $h^2$, have the limits $-8.8386\pot{-5}$ (S) and $-8.8364\pot{-5}$ (F). For near $c_4=1.685024\pot{-5}$, and the limits are $-1.6871\pot{-5}$ (S) and $-1.6850\pot{-5}$ (F). The coefficient of $h^6$ for square is $+2.6408\pot{-4}$ (T), which explains why at $h=0.45$ the value is less than half of $-c_4h^4$. The slope in $\eta$ for square is $c_2h^2$ with $c_2=0.080522$; this predicts the change $7.24697\pot{-8}$ from $\eta=0$ to $10^{-5}$ at $h=0.3$, and S gives $7.2466\pot{-8}$, T $7.24689\pot{-8}$.
+
+\emph{Which surface.} By the argument for \eqref{exact} the computed extremal graph is the HRT surface if the slice $t=\mathsf T(z,y)$ through it is spacelike. The largest slope $|\nabla\mathsf T|$, after a boost $u\to\lambda u$, $v\to v/\lambda$, is $0.58$ and $0.87$ for square at $h=0.3$ and $0.45$; it is reached at the boundary and stays below one for $h<0.518$. For near it is $0.85$ at $h=0.2$. For larger $h$ we make no statement.
+
+\paragraph{Controls.} Exact areas are reproduced: shifted and boosted circles and wavy cuts of a light cone to $6\pot{-12}$ or better (S), planar corners in static and tilted planes to $4\pot{-11}$ and straight strips to $2\pot{-9}$ (F), cuts of a null plane with both displacements large to $6\pot{-12}$ (T). A displacement along one null direction alone must not change the area; for the largest grid of S the change is at most $2\pot{-12}$ on square. Strong subadditivity holds in all combinations of the regions with $E$ on square at $\eta>0$; at $\eta=10^{-5}$, $h=0.3$ the smallest value is $3.62\pot{-8}=\half c_2\eta h^2$, as it must be. On nested, and at large $\eta$, \eqref{Qfull} is not violated.
+
+\emph{What the solvers do not show.} S and F were run by programs whose output lines are in the repository. F confirms differences, not single areas, to the accuracy of Table~\ref{tab}: its error in a single area is up to $2\pot{-6}$, but it is a sum over pairs of bumps, which cancels in $\QE$. S is not converged on near before the largest grid. No interval bounds were computed.
+
+\section{Other orders, dimensions, inequalities, and related conditions}\label{other}
+Except where stated the remarks of this section are not proved.
+
+\paragraph{Other orders.} Formula \eqref{final} holds in every order, and \eqref{J}, \eqref{closed} give $c_4$. If the pairs $\{B,C\}$ and $\{A,D\}$ are not interlaced, let $\chi=\frac{r_{BC}\,r_{AD}}{\max(r_{AB}r_{CD},\,r_{AC}r_{BD})}\in(0,1)$ with $r_{PQ}=|y_P-y_Q|$. For point-like bumps \eqref{closed} is positive, so that the inequality fails, for $\chi<0.1922$ and for $\chi>0.9425$, and negative between. The two thresholds are the only sign changes on a fine grid. So the interlaced order is not necessary. The layout near of Section~\ref{num} is an example. Another one is the nested order $A,B,C,D$ with centres $-1.5,-1,1,1.5$ and bumps $h_P\beta((y-y_P)/h_P)$, $h_P=0.15$, for which $c_4=+1.54\pot{-11}$; if the centres of $A$ and $D$ are moved to $\mp1.8$, $c_4=-6.1\pot{-12}$ and there is no violation. For $r_{BC}\to0$ one has $K\simeq\frac{5\pi}{16}\,\chi^4\ln(1/\chi)$ in the normalization of \eqref{K}.
+
+\paragraph{Other dimensions.} In $D=3$ the surfaces are geodesics, the matrix $\sg$ vanishes and there is no effect, in agreement with \cite{CD}. For $D>4$ let $n=D-2$ and $w=z^{-n}$. The expansion of Section~\ref{comb} is the same as a formal expansion, with \eqref{c4} and the extension kernel $c_nz^{n+1}/(z^2+|y|^2)^n$. For $r_{BC}\to0$ the coefficient grows like a positive constant times $\ln(1/r_{BC})$: the constant is a positive multiple of $\int\cos^{3n}\theta\,[(n+1)^2-4n\cos^2\theta]$ over a half-sphere, and $(n+1)^2-4n=(n-1)^2\ge0$. So we expect a violation in every $D\ge4$, for $B$ and $C$ close to each other. Our proof is for $D=4$ only.
+
+\paragraph{Other inequalities.} Let the lenses be small and far apart, so that their entropies without $E$ and $O$ are additive. Then only the terms of an inequality that separate two parties $E$ and $O$ matter, its \emph{null reduction} \cite{GHH}. If this is a sum of conditional mutual informations, it is nonnegative, and our mechanism gives no violation. By linear programming, checked with exact integers, all $15$ null reductions of the inequalities 3, 4, 6 and 7 in \cite[Table~1]{HC} are of this kind; number 4 is the cyclic five-party inequality. The exceptions are number 8, which is \eqref{Q7}, and number 5, for nine of the $15$ pairs. We have not studied number 5. Rota and Weinberg \cite[eq.~(3)]{RW} proposed a weaker five-party inequality, which follows from most static ones and which HRT entropies should obey if a conjecture on quantum states holds. We have not evaluated it for our regions.
+
+\paragraph{Exposed regions.}\label{exposed} Zhao \cite[Theorem~1.1]{Z} obtains a graph model if for each pair of HRT surfaces the exposed region is not empty, possibly after some surfaces have been grouped into timelike clusters. The exposed region of a pair is the part of the interaction region $J^+(m_1)\cap J^-(m_2)$ that no interaction region of another pair covers. For our regions and small $\eta>0$ the exposed region of the pair $(AE,BE)$ is not empty. But the construction needs more: a projection locus, that is, a complete section of a seam of the two entanglement horizons, has to lie in the exposed region \cite[Lemma~4.17]{Z}. For $(AE,BE)$ we find none: on the arc between $A$ and $B$ every such section meets the interaction region of $(AE,CE)$, $(DE,BE)$ or $(ADE,BE)$. So that lemma cannot be applied to this pair. This was derived at leading order in $\delta$ and tested on samples; it is not worked out as a proof, and no theorem of this paper uses it.
+
+\paragraph{Relation to two earlier papers of the author.} In \cite{Ca1} a graph model is proved for vacuum wormholes in $D=3$; here $D=4$. In \cite{Ca2} all static inequalities are proved in any dimension for regions bounded by orbits of codimension one of a common symmetry group. The lenses $A,B,C,D$ are not of this form: four disjoint arcs along the edge of $E$ and their complement cannot be bounded by such orbits. That paper also shows that static inequalities persist under small perturbations if they are saturated because the same surfaces stand on both sides and if the surfaces deform regularly. On a null plane they are saturated by different surfaces of equal area, the case that is excluded there. So there is no contradiction with either paper.
+
+\paragraph{Relation to first-order results.} The result of \cite{GHH}, summarized in \cite{GH} by the statement that no inequality can be violated by deforming a light-cone configuration, concerns changes of the state at first order with all edges on one light cone. Here the state is fixed, the edges leave the null plane in both null directions, and the effect is of fourth order.
+
+\section{Open questions}
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Which linear inequalities do HRT entropies obey in $D\ge4$? Strong subadditivity and monogamy hold. Is there a linear inequality for five parties beyond them? Is the set of HRT entropy vectors a convex cone?
+\item How negative can $\QE$ be, in units of the entropies or of mutual informations that occur in it? Are there violations for regions that are not close to light-like, or in states with matter, of a size that does not vanish with a small parameter?
+\item A proof for $D>4$, and for the two windows of the orders that are not interlaced.
+\item What replaces the graph? The violation comes from the mixed term of a positive quadratic form, that is, from the shear. A model with more than one weight per cell may be needed.
+\item A computation with interval bounds at one finite displacement of ordinary size.
+\end{enumerate}
+
+\section*{Programs}
+The programs and the output lines behind Table~\ref{tab} are in the folder \texttt{programs} of the repository
+\begin{center}\url{https://github.com/arhancanli/quantavane-hrt-entropy-cone-violation}.\end{center}
+They are the three solvers, the evaluation of their output, the check of the contraction maps, the coefficient $c_4$ in ball arithmetic and from \eqref{closed}, the constants of Section~\ref{proof1}, and the null reductions of Section~\ref{other}. Each program ends with one line \texttt{RESULT} and contains controls. The proof uses programs in one place only: the finite check of the contraction maps in Proposition~\ref{static}, which is a known result.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{BF} N.~Bao, C.~Ferko, Beyond strong subadditivity: holographic entropy inequalities along renormalization group flows, arXiv:2608.25287.
+\bibitem{BM} N.~Bao, M.~Mezei, On the entropy cone for large regions at late times, arXiv:1811.00019.
+\bibitem{BNOSSW} N.~Bao, S.~Nezami, H.~Ooguri, B.~Stoica, J.~Sully, M.~Walter, The holographic entropy cone, JHEP 09 (2015) 130, arXiv:1505.07839.
+\bibitem{Cag} R.~J.~Caginalp, Holographic entropy cone in AdS-Vaidya spacetimes, Phys.\ Rev.\ D 101 (2020) 026010, arXiv:1905.00544.
+\bibitem{Ca1} A.~Canli, A graph model for the time-dependent holographic entropies of three-dimensional vacuum wormholes, preprint (2026), \url{https://github.com/arhancanli/quantavane-covariant-entropy-graphs}.
+\bibitem{Ca2} A.~Canli, Holographic entropy inequalities for time-dependent states with symmetric regions, preprint (2026), \url{https://github.com/arhancanli/quantavane-symmetric-entropy-inequalities}.
+\bibitem{CTT1} H.~Casini, E.~Test\'e, G.~Torroba, Modular Hamiltonians on the null plane and the Markov property of the vacuum state, J.\ Phys.\ A 50 (2017) 364001, arXiv:1703.10656.
+\bibitem{CTT2} H.~Casini, E.~Test\'e, G.~Torroba, Markov property of the conformal field theory vacuum and the a theorem, Phys.\ Rev.\ Lett.\ 118 (2017) 261602, arXiv:1704.01870.
+\bibitem{CD} B.~Czech, X.~Dong, Holographic entropy cone with time dependence in two dimensions, JHEP 10 (2019) 177, arXiv:1905.03787.
+\bibitem{CFWX} B.~Czech, Y.~Feng, X.~Wu, M.~Xie, Holographic entropy inequalities pass the majorization test, SciPost Phys.\ 21 (2026) 048, arXiv:2601.09989.
+\bibitem{E} J.~Erdmenger, D.~Fern\'andez, M.~Flory, E.~Meg\'ias, A.-K.~Straub, P.~Witkowski, Time evolution of entanglement for holographic steady state formation, JHEP 10 (2017) 034, arXiv:1705.04696.
+\bibitem{GT} D.~Gilbarg, N.~S.~Trudinger, Elliptic partial differential equations of second order, Springer.
+\bibitem{GGHH1} B.~Grado-White, G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, Testing holographic entropy inequalities in 2+1 dimensions, JHEP 01 (2025) 065, arXiv:2407.07165.
+\bibitem{GGHH2} B.~Grado-White, G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, Minimax surfaces and the holographic entropy cone, JHEP 05 (2025) 104, arXiv:2502.09894.
+\bibitem{GMW} B.~Grado-White, D.~Marolf, S.~J.~Weinberg, Radial cutoffs and holographic entanglement, arXiv:2008.07022.
+\bibitem{Gt} G.~Grimaldi, Covariant properties of holographic entanglement entropy, thesis, Brandeis University (2026), doi:10.48617/etd.1605.
+\bibitem{GH} G.~Grimaldi, M.~Headrick, Holographic entropy inequalities \& typical states, arXiv:2610.33905.
+\bibitem{GHH} G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, A new characterization of the holographic entropy cone, SciPost Phys.\ 20 (2026) 122, arXiv:2508.21823.
+\bibitem{GHHS} G.~Grimaldi, M.~Headrick, V.~E.~Hubeny, P.~Shteyner, Combinatorial properties of holographic entropy inequalities, arXiv:2601.09987.
+\bibitem{HHM} P.~Hayden, M.~Headrick, A.~Maloney, Holographic mutual information is monogamous, Phys.\ Rev.\ D 87 (2013) 046003, arXiv:1107.2940.
+\bibitem{HT} M.~Headrick, T.~Takayanagi, A holographic proof of the strong subadditivity of entanglement entropy, Phys.\ Rev.\ D 76 (2007) 106013, arXiv:0704.3719.
+\bibitem{HC} S.~Hern\'andez-Cuenca, Holographic entropy cone for five regions, Phys.\ Rev.\ D 100 (2019) 026004, arXiv:1903.09148.
+\bibitem{HRT} V.~E.~Hubeny, M.~Rangamani, T.~Takayanagi, A covariant holographic entanglement entropy proposal, JHEP 07 (2007) 062, arXiv:0705.0016.
+\bibitem{RW} M.~Rota, S.~J.~Weinberg, New constraints for holographic entropy from maximin: a no-go theorem, Phys.\ Rev.\ D 97 (2018) 086013, arXiv:1712.10004.
+\bibitem{RT} S.~Ryu, T.~Takayanagi, Holographic derivation of entanglement entropy from AdS/CFT, Phys.\ Rev.\ Lett.\ 96 (2006) 181602, arXiv:hep-th/0603001.
+\bibitem{W} A.~C.~Wall, Maximin surfaces, and the strong subadditivity of the covariant holographic entanglement entropy, Class.\ Quantum Grav.\ 31 (2014) 225007, arXiv:1211.3494.
+\bibitem{Z} B.~Zhao, Graph models for covariant holographic entropy I, arXiv:2602.04888.
+\end{thebibliography}
+\end{document}

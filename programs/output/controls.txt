@@ -1,0 +1,36 @@
+CONTROL S shifted circle g1: A + 2 pi = +1.865e-13, residual 2.9e-13, steps 7, size of the correction 8.87e-04
+CONTROL S shifted circle g2: A + 2 pi = +2.061e-13, residual 2.9e-13, steps 7, size of the correction 8.87e-04
+CONTROL S shifted circle g3: A + 2 pi = +4.015e-13, residual 2.9e-13, steps 7, size of the correction 8.87e-04
+CONTROL S shifted circle: PASS
+CONTROL S boosted shifted circle g1: A + 2 pi = +8.260e-14, residual 4.1e-12, steps 14, size of the correction 5.55e-02
+CONTROL S boosted shifted circle g2: A + 2 pi = -4.894e-13, residual 4.4e-12, steps 14, size of the correction 5.55e-02
+CONTROL S boosted shifted circle g3: A + 2 pi = -2.276e-12, residual 4.5e-12, steps 14, size of the correction 5.55e-02
+CONTROL S boosted shifted circle: PASS
+CONTROL S wavy cut of a light cone g1: A + 2 pi = +5.588e-12, residual 6.2e-12, steps 18, size of the correction 6.17e-02
+CONTROL S wavy cut of a light cone g2: A + 2 pi = -3.038e-13, residual 5.6e-12, steps 19, size of the correction 6.17e-02
+CONTROL S wavy cut of a light cone g3: A + 2 pi = +4.192e-13, residual 5.9e-12, steps 19, size of the correction 6.17e-02
+CONTROL S wavy cut of a light cone: PASS
+controls of program S passed
+CONTROL strip dx=1.0 dt=0.0: per unit length -1.4355254221 -1.4355398885 -1.4355400207, exact -1.4355400221, difference +1.4e-09: PASS
+CONTROL strip dx=1.0 dt=0.3: per unit length -1.5048494072 -1.5048546115 -1.5048548374, exact -1.5048548377, difference +2.2e-10: PASS
+CONTROL strip dx=1.4 dt=0.6: per unit length -1.1348933819 -1.1348938974 -1.1348940345, exact -1.1348940355, difference +9.9e-10: PASS
+CONTROL F static corner, 4 elements: per unit length -0.074009780547, exact -0.074009888330, difference +1.08e-07
+CONTROL F static corner, 8 elements: per unit length -0.074009880686, exact -0.074009888330, difference +7.64e-09
+CONTROL F static corner, 16 elements: per unit length -0.074009887793, exact -0.074009888330, difference +5.38e-10
+CONTROL F static corner, 32 elements: per unit length -0.074009888292, exact -0.074009888330, difference +3.86e-11
+CONTROL F static corner: PASS
+CONTROL F corner in a tilted plane, 4 elements: per unit length -0.017761674560, exact -0.017761708965, difference +3.44e-08
+CONTROL F corner in a tilted plane, 8 elements: per unit length -0.017761706465, exact -0.017761708965, difference +2.50e-09
+CONTROL F corner in a tilted plane, 16 elements: per unit length -0.017761708801, exact -0.017761708965, difference +1.63e-10
+CONTROL F corner in a tilted plane, 32 elements: per unit length -0.017761708959, exact -0.017761708965, difference +5.95e-12
+CONTROL F corner in a tilted plane: PASS
+CONTROL F corner, one side displaced along u, one along v, 4 elements: per unit length +0.063026828416, cos = -1.210000 below -1: timelike plane, no exact value used
+CONTROL F corner, one side displaced along u, one along v, 8 elements: per unit length +0.063027136382, cos = -1.210000 below -1: timelike plane, no exact value used
+CONTROL F corner, one side displaced along u, one along v, 16 elements: per unit length +0.063027158532, cos = -1.210000 below -1: timelike plane, no exact value used
+CONTROL F corner, one side displaced along u, one along v, 32 elements: per unit length +0.063027159988, cos = -1.210000 below -1: timelike plane, no exact value used
+CONTROL F corner in one null plane, 4 elements: per unit length +0.000000000000, exact +0.000000000000, difference +0.00e+00
+CONTROL F corner in one null plane, 8 elements: per unit length +0.000000000000, exact +0.000000000000, difference +0.00e+00
+CONTROL F corner in one null plane, 16 elements: per unit length +0.000000000000, exact +0.000000000000, difference +0.00e+00
+CONTROL F corner in one null plane, 32 elements: per unit length +0.000000000000, exact +0.000000000000, difference +0.00e+00
+CONTROL F corner in one null plane: PASS
+controls of program F passed

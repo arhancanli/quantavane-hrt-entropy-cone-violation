@@ -1,0 +1,51 @@
+# Holographic entropies of regions near a null plane violate a static entropy inequality
+
+**Arhan Canli** (Quantavane). Preprint, version 1.0, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+
+In a static holographic spacetime the entropy of a boundary region is the area of a minimal surface (Ryu and Takayanagi, RT). These entropies obey infinitely many linear inequalities, for example strong subadditivity and the monogamy of mutual information. For time-dependent configurations the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). Do the HRT entropies obey the same inequalities? This was proved in three bulk dimensions for simply connected spacetimes, and expected in every dimension.
+
+This paper shows that in four bulk dimensions the answer is no, already in the vacuum. The inequality
+
+    S(ABE) + S(ACE) + S(ADE) + S(BDE) + S(CDE) >= S(ABDE) + S(ACDE) + S(BCE) + S(AE) + S(DE)
+
+holds in every static state. In pure AdS4, without matter, there are five regions on one spacelike boundary slice whose HRT entropies violate it.
+
+## The regions and the reason
+E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge, in the order B, A, C, D. B and C are cut out of E almost along one null direction, A and D out of the complement almost along the other one. All extremal surfaces then lie near one null plane, where the inequality is saturated. The conditional mutual information I(A:D|X) is a positive quadratic form in the displacement of the edge of X: the square of the shear of its extremal surface. Its positivity is strong subadditivity. The static inequality would need this form to be subadditive, and a positive quadratic form with a positive mixed term is not. In three bulk dimensions there is no shear and no effect.
+
+## Results
+- **Theorem 1.** For one explicit layout, with lenses of size delta <= 1e-6 and a tilt 0 < eta <= 1e-7 delta^2 away from the null directions, the maximin entropies satisfy 4G (left side minus right side) <= -2e-11 delta^4 < 0.
+- **Theorem 2.** For every layout in this order and small delta the difference is -c4 delta^4 + c2 eta delta^2 up to delta^6 and eta delta^4, with c4 >= (12/pi^3)(132 ln 2 - 91)[bc][ad] > 0. The extremal surfaces are constructed and shown to be the HRT surfaces, by the maximin definition and as least extremal surfaces.
+- The related inequality with nine more terms (number 7 in arXiv:2508.21823, one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter) is violated too, and no graph model by minimal cuts reproduces these entropies.
+- **Numerical, without expansion:** three solvers that share no code give the same values and show the violation for lenses of ordinary size, up to a displacement of about 0.45 times the radius of the disc. For example -3.8625e-7 at displacement 0.3 and eta = 2e-5.
+
+## What was known
+- N. Bao and C. Ferko ([arXiv:2608.25287](https://arxiv.org/abs/2608.25287)) is the nearest work. They have the reduced inequality, its use on the null plane, the area functional for two null displacements, and the pair formula for a second displacement that is common to all regions. They assume that the inequality holds for HRT entropies. New here is that the second displacement differs from region to region.
+- G. Grimaldi, M. Headrick and V. Hubeny ([arXiv:2508.21823](https://arxiv.org/abs/2508.21823)): no violation at first order in the state for regions on one light cone. A. Wall ([arXiv:1211.3494](https://arxiv.org/abs/1211.3494)): strong subadditivity and monogamy in every dimension. B. Czech and X. Dong ([arXiv:1905.03787](https://arxiv.org/abs/1905.03787)): three bulk dimensions.
+- We have not found an earlier violation. The paper says where we searched and which sources we could not search.
+
+## What is not claimed
+- No law of quantum mechanics is violated. Strong subadditivity and monogamy hold for these regions.
+- The proof is for four bulk dimensions. The violation is small, and the regions are close to light-like. All statements are at leading order in Newton's constant.
+- In Theorem 1 the step from the maximin entropy to the extremal surface at the explicit delta rests on Wall's theorem and its assumptions. Theorem 2 does not use it, but its delta_0 is not computed.
+- The numerical values have no rigorous error bounds.
+
+## Programs
+Python 3.9 or newer with `numpy` and `scipy`; `coefficient.py` also needs `python-flint`. Each program contains controls and prints one line `RESULT` at the end. See `programs/README.txt`.
+
+| Program | What it does |
+|---|---|
+| `static_inequality.py` | exact check of the contraction maps, which prove the static inequality |
+| `coefficient.py` | the coefficient c4: ball arithmetic, closed form, direct integrals |
+| `theorem1_constants.py` | the constants in the proof of Theorem 1 |
+| `extremal_hemisphere.py`, `extremal_half_plane.py`, `extremal_global.py` | the three solvers S, F, T |
+| `evaluate.py` | the table of the paper from the output lines in `programs/output` |
+| `null_reductions.py` | which other five-party inequalities can be reached by the same mechanism |
+
+    cd programs && ./run_and_check.sh python3 static_inequality.py
+
+## Status
+Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
+
+## Licence
+Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).
