@@ -1,4 +1,4 @@
-"""The constants of Theorem 1 (section "Proof of Theorem 1" of the paper): layout B, D = -6, +6 with half-width 6/5, A, C = -1, +1 with half-width 1/5.
+"""The constants of Theorem 1 (section "The constants of Theorem 1" of the paper): layout B, D = -6, +6 with half-width 6/5, A, C = -1, +1 with half-width 1/5.
 1. Arithmetic of the bounds by hand: g0, c4 >= 4.81e-11, c2 <= 1.48e-4, e <= 2.3, L0 <= 1.41e6, and their sum at delta = 1e-6, eta = 1e-7 delta^2.
 2. Smaller bounds for e and L0: upper sums of the envelopes min(g0, 3 h/z, (6/pi) m z^2/dist^4) over a grid of cells, with the supremum taken on every cell,
    in floating point arithmetic with a factor 1.001; with them the sum is negative up to delta = 3e-4.

@@ -1,4 +1,4 @@
-"""Finite check behind Proposition 3: contraction maps for Q7 (128 entries) and for its reduced form Q_E (32 entries), read from contraction_maps.json.
+"""Finite check behind Proposition 5: contraction maps for Q7 (128 entries) and for its reduced form Q_E (32 entries), read from contraction_maps.json.
 Checked are the values at the end points and the distances for ALL pairs of strings, in whole numbers.  Then: Q7 = Q_E - I(A:D) - I(B:C), the table q of the paper,
 and minimum cuts of random graphs.  Controls: two altered maps and a wrong inequality, which must be rejected.  Needs Python 3.9 only."""
 import itertools, json, random, sys

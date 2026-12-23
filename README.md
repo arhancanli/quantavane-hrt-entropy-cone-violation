@@ -16,12 +16,13 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 ## Results
 - **Theorem 1.** For one explicit layout, with lenses of size delta <= 1e-6 and a tilt 0 < eta <= 1e-7 delta^2 away from the null directions, the HRT entropies satisfy 4G (left side minus right side) <= -2e-11 delta^4 < 0. The extremal surfaces are constructed, and the maximin form and the extremal form of the HRT formula are shown to agree for them.
 - **Theorem 2.** For every layout in this order and all delta below an explicit bound the difference is -c4 delta^4 + c2 eta delta^2 up to delta^6 and eta delta^4, with c4 >= (12/pi^3)(132 ln 2 - 91)[bc][ad] > 0.
-- The related inequality with nine more terms (number 7 in arXiv:2508.21823, one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter) is violated too if the entropies of the four lenses obey subadditivity. No graph model by minimal cuts reproduces the entropies of these regions.
+- The related inequality with six more terms (number 7 in arXiv:2508.21823, one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter) is violated too if the entropies of the four lenses obey subadditivity. No graph model by minimal cuts reproduces the entropies of these regions.
 - **Numerical, without expansion:** three solvers that share no code give the same values and show the violation for lenses of ordinary size, up to a displacement of about 0.45 times the radius of the disc. For example -3.8625e-7 at displacement 0.3 and eta = 2e-5.
 
 ## What was known
 - N. Bao and C. Ferko ([arXiv:2608.25287](https://arxiv.org/abs/2608.25287)) is the nearest work. They have the reduced inequality, its use on the null plane, the area functional for two null displacements, and the pair formula for a second displacement that is common to all regions. That the inequality holds for the regulated HRT entropies of their regions, near a light cone, is a stated assumption there. New here is that the second displacement differs from region to region.
 - G. Grimaldi, M. Headrick and V. Hubeny ([arXiv:2508.21823](https://arxiv.org/abs/2508.21823)): no violation at first order in the state for regions on one light cone. A. Wall ([arXiv:1211.3494](https://arxiv.org/abs/1211.3494)): strong subadditivity and monogamy in every dimension. B. Czech and X. Dong ([arXiv:1905.03787](https://arxiv.org/abs/1905.03787)): three bulk dimensions.
+- A. Mishra and A. Senthilkumar (public notes, [github.com/anshM123/MAJOR](https://github.com/anshM123/MAJOR), November 2026) pose the question for vacuum AdS4 with arbitrary boundary slices.
 - We have not found an earlier violation. The paper says where we searched and which sources we could not search.
 
 ## What is not claimed
@@ -41,7 +42,7 @@ Python 3.9 or newer with `numpy` and `scipy`; `coefficient.py` also needs `pytho
 | `theorem1_constants.py` | the constants in the proof of Theorem 1 |
 | `existence_constants.py` | the constants in the existence proof, among them the bound delta_1 >= 3.8e-4 |
 | `extremal_hemisphere.py`, `extremal_half_plane.py`, `extremal_global.py` | the three solvers S, F, T |
-| `evaluate.py` | the table of the paper from the output lines in `programs/output` |
+| `evaluate.py` | the columns S and F of the table of the paper, from the output lines in `programs/output` |
 | `null_reductions.py` | which other five-party inequalities can be reached by the same mechanism |
 
     cd programs && ./run_and_check.sh python3 static_inequality.py
