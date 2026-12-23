@@ -20,12 +20,12 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 - **Numerical, without expansion:** three solvers that share no code give the same values and show the violation for lenses of ordinary size, up to a displacement of about 0.45 times the radius of the disc. For example -3.8625e-7 at displacement 0.3 and eta = 2e-5.
 
 ## What was known
-- N. Bao and C. Ferko ([arXiv:2608.25287](https://arxiv.org/abs/2608.25287)) is the nearest work. They have the reduced inequality, its use on the null plane, the area functional for two null displacements, and the pair formula for a second displacement that is common to all regions. They assume that the inequality holds for HRT entropies. New here is that the second displacement differs from region to region.
+- N. Bao and C. Ferko ([arXiv:2608.25287](https://arxiv.org/abs/2608.25287)) is the nearest work. They have the reduced inequality, its use on the null plane, the area functional for two null displacements, and the pair formula for a second displacement that is common to all regions. That the inequality holds for the regulated HRT entropies of their regions, near a light cone, is a stated assumption there. New here is that the second displacement differs from region to region.
 - G. Grimaldi, M. Headrick and V. Hubeny ([arXiv:2508.21823](https://arxiv.org/abs/2508.21823)): no violation at first order in the state for regions on one light cone. A. Wall ([arXiv:1211.3494](https://arxiv.org/abs/1211.3494)): strong subadditivity and monogamy in every dimension. B. Czech and X. Dong ([arXiv:1905.03787](https://arxiv.org/abs/1905.03787)): three bulk dimensions.
 - We have not found an earlier violation. The paper says where we searched and which sources we could not search.
 
 ## What is not claimed
-- No law of quantum mechanics is violated. Strong subadditivity and monogamy hold for these regions.
+- No known law of quantum mechanics is violated. The inequality is a property of static holographic states, not of all quantum states. Strong subadditivity and monogamy hold for these regions.
 - The proof is for four bulk dimensions. The violation is small, and the regions are close to light-like. All statements are at leading order in Newton's constant.
 - "Least extremal surface" means least in a class of extremal surfaces that is defined in the paper; it contains all that are twice differentiable up to the conformal boundary and bound a uniformly spacelike region.
 - Subadditivity for the thin lenses alone, which the statement about inequality number 7 needs, is assumed, not proved.
