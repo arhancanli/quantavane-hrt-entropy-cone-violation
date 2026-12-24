@@ -38,6 +38,10 @@ jobs:
         run: ./run_and_check.sh python3 null_reductions.py
       - name: Table from the stored output
         run: ./run_and_check.sh python3 evaluate.py
+      - name: Theorem 12 from the printed lines (the complete computation is in certificate.yml)
+        run: |
+          cd certificate
+          python3 combine.py both output/areas_arb.txt output/areas_ball.txt
       - name: Solver T
         run: |
           ./run_and_check.sh python3 extremal_global.py controls

@@ -1,0 +1,36 @@
+# cells 3886 crude 100 tried 5336 evals 681837 time 2.00  | splits: polydisc 926 division 0 size 34 gauss 490 t* 0 | errors I: rounding 1.5e-12 gauss 6.6e-10 crude 1.8e-10 ; Eq: 1.4e-15 3.5e-10 4.9e-10 ; Ep: 3.0e-15 9.5e-10 1.8e-09 
+AREA ball CDE 0 I -5.2573296080209e-05 +- 8.39e-10 Eq <= 1.4625e-09 Ep <= 1.8305e-09 sup|dT| <= 0.5626 sup|1-G^2| <= 0.5973 t* <= 0.0463
+# cells 4612 crude 196 tried 6432 evals 766853 time 2.95  | splits: polydisc 1306 division 0 size 34 gauss 480 t* 0 | errors I: rounding 1.5e-12 gauss 6.9e-10 crude 2.2e-10 ; Eq: 1.4e-15 3.9e-10 7.4e-10 ; Ep: 3.0e-15 1.0e-09 2.7e-09 
+AREA ball CDE 1/50000 I -5.2573549269795e-05 +- 9.10e-10 Eq <= 1.7435e-09 Ep <= 2.3450e-09 sup|dT| <= 0.5626 sup|1-G^2| <= 0.5973 t* <= 0.0463
+# cells 5486 crude 222 tried 7632 evals 1043738 time 3.19  | splits: polydisc 962 division 0 size 82 gauss 1102 t* 0 | errors I: rounding 2.1e-12 gauss 8.7e-10 crude 1.5e-10 ; Eq: 8.4e-16 4.4e-10 9.8e-10 ; Ep: 2.5e-15 1.2e-09 5.0e-09 
+AREA ball ABE 0 I -5.2573242586034e-05 +- 1.02e-09 Eq <= 1.5333e-09 Ep <= 3.4091e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.6022 t* <= 0.0914
+# cells 6146 crude 318 tried 8640 evals 1123882 time 4.32  | splits: polydisc 1310 division 0 size 82 gauss 1102 t* 0 | errors I: rounding 2.1e-12 gauss 9.1e-10 crude 2.2e-10 ; Eq: 8.4e-16 5.0e-10 1.3e-09 ; Ep: 2.5e-15 1.3e-09 6.2e-09 
+AREA ball ABE 1/50000 I -5.2573495872315e-05 +- 1.13e-09 Eq <= 1.9096e-09 Ep <= 4.1142e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.6022 t* <= 0.0914
+# cells 4414 crude 217 tried 6196 evals 809778 time 2.31  | splits: polydisc 948 division 0 size 50 gauss 784 t* 0 | errors I: rounding 1.8e-12 gauss 6.6e-10 crude 1.7e-10 ; Eq: 1.8e-15 2.8e-10 9.6e-10 ; Ep: 4.3e-15 7.4e-10 4.8e-09 
+AREA ball ACE 0 I -5.2573299093608e-05 +- 8.37e-10 Eq <= 1.8530e-09 Ep <= 3.3806e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.5976 t* <= 0.0671
+# cells 5121 crude 308 tried 7260 evals 893682 time 3.32  | splits: polydisc 1318 division 0 size 50 gauss 771 t* 0 | errors I: rounding 1.8e-12 gauss 7.0e-10 crude 2.4e-10 ; Eq: 1.8e-15 3.2e-10 1.3e-09 ; Ep: 4.3e-15 8.2e-10 6.2e-09 
+AREA ball ACE 1/50000 I -5.2573552216931e-05 +- 9.38e-10 Eq <= 2.2529e-09 Ep <= 4.1391e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.5976 t* <= 0.0671
+# cells 6428 crude 414 tried 9144 evals 1192962 time 3.97  | splits: polydisc 1292 division 0 size 59 gauss 1365 t* 0 | errors I: rounding 5.0e-12 gauss 1.0e-09 crude 4.7e-10 ; Eq: 3.8e-15 3.7e-10 1.9e-09 ; Ep: 1.0e-14 9.6e-10 7.8e-09 
+AREA ball ACDE 0 I -1.1701569875604e-04 +- 1.50e-09 Eq <= 2.9491e-09 Ep <= 5.5319e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.5977 t* <= 0.0920
+# cells 6757 crude 457 tried 9640 evals 1229118 time 4.63  | splits: polydisc 1480 division 0 size 59 gauss 1344 t* 0 | errors I: rounding 5.0e-12 gauss 1.0e-09 crude 5.0e-10 ; Eq: 3.8e-15 4.0e-10 2.0e-09 ; Ep: 1.0e-14 1.0e-09 8.5e-09 
+AREA ball ACDE 1/50000 I -1.1701595140726e-04 +- 1.55e-09 Eq <= 3.1681e-09 Ep <= 5.9367e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.5977 t* <= 0.0920
+# cells 8489 crude 465 tried 11960 evals 1641757 time 5.69  | splits: polydisc 1308 division 0 size 176 gauss 1987 t* 0 | errors I: rounding 5.5e-12 gauss 1.3e-09 crude 2.7e-10 ; Eq: 2.1e-15 5.8e-10 1.6e-09 ; Ep: 5.3e-15 1.6e-09 7.9e-09 
+AREA ball ABDE 0 I -1.1701559466414e-04 +- 1.57e-09 Eq <= 2.3879e-09 Ep <= 5.1637e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.6025 t* <= 0.0865
+# cells 8827 crude 499 tried 12456 evals 1680613 time 6.50  | splits: polydisc 1474 division 0 size 176 gauss 1979 t* 0 | errors I: rounding 5.5e-12 gauss 1.3e-09 crude 3.1e-10 ; Eq: 2.1e-15 6.2e-10 1.8e-09 ; Ep: 5.3e-15 1.6e-09 8.6e-09 
+AREA ball ABDE 1/50000 I -1.1701584746231e-04 +- 1.64e-09 Eq <= 2.6351e-09 Ep <= 5.6061e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.6025 t* <= 0.0865
+# cells 12976 crude 1006 tried 18664 evals 2582410 time 10.20  | splits: polydisc 1718 division 0 size 548 gauss 3420 t* 2 | errors I: rounding 1.2e-11 gauss 1.7e-09 crude 8.5e-10 ; Eq: 4.7e-15 4.5e-10 3.6e-09 ; Ep: 9.4e-15 1.2e-09 1.5e-08 
+AREA ball ADE 0 I -2.5812360063146e-04 +- 2.58e-09 Eq <= 4.4879e-09 Ep <= 9.0401e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.6028 t* <= 0.0935
+# cells 2156 crude 210 tried 3176 evals 219912 time 0.83  | splits: polydisc 1020 division 0 size 0 gauss 0 t* 0 | errors I: rounding 2.9e-30 gauss 1.9e-19 crude 5.6e-25 ; Eq: 6.9e-41 8.4e-29 3.1e-34 ; Ep: 1.5e-40 1.7e-28 1.1e-33 
+AREA ball BCE 1/50000 I -4.1886342365619e-23 +- 1.87e-19 Eq <= 8.4267e-29 Ep <= 8.4267e-29 sup|dT| <= 0.0000 sup|1-G^2| <= 0.0000 t* <= 0.0000
+# cells 2942 crude 105 tried 4084 evals 472622 time 1.29  | splits: polydisc 852 division 0 size 32 gauss 258 t* 0 | errors I: rounding 8.4e-13 gauss 6.5e-10 crude 1.4e-10 ; Eq: 1.9e-15 1.2e-10 4.3e-10 ; Ep: 5.2e-15 3.2e-10 1.8e-09 
+AREA ball NCDE 0 I -2.8697783728606e-06 +- 7.92e-10 Eq <= 7.8206e-10 Ep <= 1.3905e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.8994 t* <= 0.0428
+# cells 5789 crude 303 tried 8144 evals 1054423 time 3.22  | splits: polydisc 1207 division 0 size 59 gauss 1089 t* 0 | errors I: rounding 5.3e-12 gauss 8.6e-10 crude 2.4e-10 ; Eq: 5.6e-15 3.0e-10 1.1e-09 ; Ep: 2.5e-14 8.4e-10 5.0e-09 
+AREA ball NDE 0 I -6.1754404017116e-05 +- 1.11e-09 Eq <= 2.4767e-09 Ep <= 6.4927e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.7927 t* <= 0.0776
+# cells 5867 crude 300 tried 8244 evals 1067291 time 3.26  | splits: polydisc 1234 division 0 size 76 gauss 1067 t* 0 | errors I: rounding 4.0e-12 gauss 8.6e-10 crude 3.1e-10 ; Eq: 5.4e-15 3.0e-10 1.4e-09 ; Ep: 2.0e-14 8.5e-10 6.7e-09 
+AREA ball NACDE 0 I -6.1754459867066e-05 +- 1.17e-09 Eq <= 2.8885e-09 Ep <= 7.1826e-09 sup|dT| <= 0.7404 sup|1-G^2| <= 0.6941 t* <= 0.0783
+# cells 9278 crude 564 tried 13144 evals 1762293 time 6.08  | splits: polydisc 1590 division 0 size 86 gauss 2190 t* 0 | errors I: rounding 1.3e-11 gauss 1.5e-09 crude 5.3e-10 ; Eq: 1.2e-14 4.3e-10 2.3e-09 ; Ep: 3.1e-14 1.2e-09 1.0e-08 
+AREA ball NADE 0 I -1.3395713983336e-04 +- 2.06e-09 Eq <= 3.8604e-09 Ep <= 7.0224e-09 sup|dT| <= 0.7403 sup|1-G^2| <= 0.6028 t* <= 0.0987
+# cells 3894 crude 98 tried 5344 evals 682185 time 2.00  | splits: polydisc 926 division 0 size 34 gauss 490 t* 0 | errors I: rounding 1.4e-12 gauss 6.5e-10 crude 1.7e-10 ; Eq: 1.7e-15 3.4e-10 4.6e-10 ; Ep: 2.3e-14 9.3e-10 1.7e-09 
+AREA ball CDEx 0 I -5.2543981972457e-05 +- 8.22e-10 Eq <= 1.5186e-09 Ep <= 3.3540e-08 sup|dT| <= 0.5626 sup|1-G^2| <= 0.5973 t* <= 0.0420
+# cells 3854 crude 102 tried 5296 evals 676503 time 1.99  | splits: polydisc 918 division 0 size 34 gauss 490 t* 0 | errors I: rounding 1.5e-12 gauss 6.3e-10 crude 2.2e-10 ; Eq: 1.7e-14 3.3e-10 6.1e-10 ; Ep: 3.9e-15 9.1e-10 2.2e-09 
+AREA ball CDEt 0 I -5.2657142612624e-05 +- 8.51e-10 Eq <= 9.1020e-08 Ep <= 2.2855e-09 sup|dT| <= 0.5626 sup|1-G^2| <= 0.5973 t* <= 0.0403

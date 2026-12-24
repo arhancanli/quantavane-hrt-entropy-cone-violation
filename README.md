@@ -1,6 +1,6 @@
 # Holographic entropies of regions near a null plane violate a static entropy inequality
 
-**Arhan Canli** (Quantavane). Preprint, version 1.0, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.1, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 In a static holographic spacetime the entropy of a boundary region is the area of a minimal surface (Ryu and Takayanagi, RT). These entropies obey infinitely many linear inequalities, for example strong subadditivity and the monogamy of mutual information. For time-dependent configurations the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). Do the HRT entropies obey the same inequalities? This was proved in three bulk dimensions for simply connected spacetimes, and expected in every dimension.
 
@@ -16,6 +16,7 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 ## Results
 - **Theorem 1.** For one explicit layout, with lenses of size delta <= 1e-6 and a tilt 0 < eta <= 1e-7 delta^2 away from the null directions, the HRT entropies satisfy 4G (left side minus right side) <= -2e-11 delta^4 < 0. The extremal surfaces are constructed, and the maximin form and the extremal form of the HRT formula are shown to agree for them.
 - **Theorem 2.** For every layout in this order and all delta below an explicit bound the difference is -c4 delta^4 + c2 eta delta^2 up to delta^6 and eta delta^4, with c4 >= (12/pi^3)(132 ln 2 - 91)[bc][ad] > 0.
+- **Theorem 12 (new in version 1.1, computer-assisted).** For one explicit layout of ordinary size, delta = 3/10 and eta = 1/50000, the maximin entropies satisfy -2.862e-7 <= 4G (left side minus right side) <= -1.836e-7 < 0, for AdS radius one. The proof is a two-sided bound by integrals over an explicit trial surface, and an enclosure of these integrals by programs with rigorous error bounds. It is about the maximin form of the formula only.
 - The related inequality with six more terms (number 7 in arXiv:2508.21823, one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter) is violated too if the entropies of the four lenses obey subadditivity. No graph model by minimal cuts reproduces the entropies of these regions.
 - **Numerical, without expansion:** three solvers that share no code give the same values and show the violation for lenses of ordinary size, up to a displacement of about 0.45 times the radius of the disc. For example -3.8625e-7 at displacement 0.3 and eta = 2e-5.
 
@@ -30,10 +31,11 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 - The proof is for four bulk dimensions. The violation is small, and the regions are close to light-like. All statements are at leading order in Newton's constant.
 - "Least extremal surface" means least in a class of extremal surfaces that is defined in the paper; it contains all that are twice differentiable up to the conformal boundary and bound a uniformly spacelike region.
 - Subadditivity for the thin lenses alone, which the statement about inequality number 7 needs, is assumed, not proved.
-- The numerical values have no rigorous error bounds.
+- For the layout of Theorem 12 it is not proved that the extremal surfaces exist, so nothing is claimed about the extremal form there. The two programs of that proof share their formulas and trial functions, so they are not independent of each other.
+- The numerical values of the three solvers have no rigorous error bounds.
 
 ## Programs
-Python 3.9 or newer with `numpy` and `scipy`; `coefficient.py` also needs `python-flint`. Each program contains controls and prints one line `RESULT` at the end. See `programs/README.txt`.
+Python 3.9 or newer with `numpy` and `scipy`; `coefficient.py` and the folder `certificate` also need `python-flint`, and `certificate/ballcert.cpp` a C++17 compiler. Each program contains controls and prints one line `RESULT` at the end; for the folder `certificate` this is done by `combine.py` and `point_control.py`. See `programs/README.txt`.
 
 | Program | What it does |
 |---|---|
@@ -44,8 +46,20 @@ Python 3.9 or newer with `numpy` and `scipy`; `coefficient.py` also needs `pytho
 | `extremal_hemisphere.py`, `extremal_half_plane.py`, `extremal_global.py` | the three solvers S, F, T |
 | `evaluate.py` | the columns S and F of the table of the paper, from the output lines in `programs/output` |
 | `null_reductions.py` | which other five-party inequalities can be reached by the same mechanism |
+| `certificate/` | the proof of Theorem 12: two programs with rigorous error bounds, trial data, controls, printed lines |
 
     cd programs && ./run_and_check.sh python3 static_inequality.py
+
+The bounds of Theorem 12 from the printed lines of both programs (under a second), and the complete computation with the C++ program (about one minute):
+
+    cd programs/certificate && python3 combine.py both output/areas_arb.txt output/areas_ball.txt
+    g++ -O3 -std=c++17 -ffp-contract=off -o ballcert ballcert.cpp && python3 runs.py ball > lines_ball.txt && python3 combine.py ball lines_ball.txt
+
+The program in ball arithmetic (Arb) takes about seven hours of processor time; the workflow `certificate.yml` runs everything in about 26 minutes in parallel jobs.
+
+## Versions
+- 1.0 (24 December 2026): first version.
+- 1.1 (24 December 2026): Theorem 12 (Section 10 of the paper) and `programs/certificate`. The other results are unchanged, and so are the numbers of theorems, equations and tables. Sections 10 and 11 of version 1.0 are now Sections 11 and 12.
 
 ## Status
 Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.

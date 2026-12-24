@@ -4,3 +4,8 @@ __pycache__/
 *.aux
 *.out
 *.synctex.gz
+programs/certificate/ballcert
+programs/certificate/ballcert_old
+programs/certificate/lines_*.txt
+programs/certificate/verdict_*.txt
+programs/certificate/got/

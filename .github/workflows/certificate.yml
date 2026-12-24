@@ -1,0 +1,106 @@
+name: Certificate
+# The proof of Theorem 12 of the paper (Section 10), from the start. Every step ends with an error if one bound is missing or one check fails.
+# Times in the run of 24 December 2026: controls 12 s, ball 77 s, arb 10 to 26 minutes per job.
+on:
+  push:
+    paths: ['programs/certificate/**', '.github/workflows/certificate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+    working-directory: programs/certificate
+env:
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0 numpy
+      - name: The text files of the trial data are those made from the json files
+        run: python3 export.py && git diff --exit-code trials
+      - name: Bounds from the printed lines in output
+        run: python3 combine.py both output/areas_arb.txt output/areas_ball.txt
+      - run: |
+          g++ -O3 -std=c++17 -ffp-contract=off -o ballcert ballcert.cpp
+          g++ -O3 -std=c++17 -ffp-contract=off -DOLD_DUAL -o ballcert_old ballcert.cpp
+      - name: A wrong dual field must be rejected
+        run: python3 point_control.py ./ballcert_old old 2>&1 | tee lines_controls_old.txt
+      - name: Both programs against the definitions
+        run: python3 point_control.py ./ballcert 2>&1 | tee lines_controls.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: controls
+          path: programs/certificate/lines_controls*.txt
+  ball:
+    needs: controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0
+      - run: g++ -O3 -std=c++17 -ffp-contract=off -o ballcert ballcert.cpp
+      - run: python3 runs.py ball 2>&1 | tee lines_ball.txt
+      - run: python3 combine.py ball lines_ball.txt 2>&1 | tee verdict_ball.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ball
+          path: programs/certificate/*_ball.txt
+  arb:
+    needs: controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: a, runs: "CDE:0 CDE:1/50000 ABE:0"}
+          - {name: b, runs: "ABE:1/50000 ACE:0 ACE:1/50000"}
+          - {name: c, runs: "ACDE:0 ACDE:1/50000 NCDE:0 CDEx:0"}
+          - {name: d, runs: "ABDE:0 ABDE:1/50000"}
+          - {name: e, runs: "ADE:0 BCE:1/50000 CDEt:0"}
+          - {name: f, runs: "NDE:0 NACDE:0 NADE:0"}
+    name: arb-${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install --quiet python-flint==0.9.0
+      - run: python3 runs.py arb ${{ matrix.runs }} procs=4 2>&1 | tee lines_arb_${{ matrix.name }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arb-${{ matrix.name }}
+          path: programs/certificate/lines_arb_${{ matrix.name }}.txt
+  verdict:
+    needs: [controls, ball, arb]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          path: programs/certificate/got
+          merge-multiple: true
+      - run: python3 -m pip install --quiet python-flint==0.9.0
+      - run: python3 combine.py both got/lines_arb_*.txt got/lines_ball.txt 2>&1 | tee verdict_both.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verdict
+          path: programs/certificate/verdict_both.txt
