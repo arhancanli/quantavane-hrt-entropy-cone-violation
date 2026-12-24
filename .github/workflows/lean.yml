@@ -1,0 +1,42 @@
+name: lean
+on:
+  push:
+    paths: ['lean/**', 'programs/contraction_maps.json', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+        working-directory: lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: The two tables are those of programs/contraction_maps.json
+        run: python3 check_tables.py
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Get Mathlib
+        run: |
+          lake update
+          lake exe cache get
+      - name: No gaps, no added axioms
+        run: |
+          if grep -nEw 'sorry|admit|native_decide|unsafe|implemented_by' HRT*.lean; then exit 1; fi
+          if grep -nE '^ *(private +|noncomputable +)*axiom ' HRT*.lean; then exit 1; fi
+      - name: Build all files
+        run: lake build
+      - name: Print and check the axioms
+        run: |
+          lake env lean HRTAxioms.lean | tee axioms.txt
+          test "$(grep -c "depends on axioms\|does not depend on any axioms" axioms.txt)" = "$(grep -c '^#print axioms' HRTAxioms.lean)"
+          if tr '\n' ' ' < axioms.txt | grep -oE 'depends on axioms: \[[^]]*\]' | sed 's/.*\[//; s/\]//' | tr ',' '\n' | tr -d ' ' | sort -u | grep -vxE 'propext|Classical\.choice|Quot\.sound'; then exit 1; fi
+      - name: Replay through the kernel
+        run: |
+          for m in $(ls HRT*.lean | grep -v HRTAxioms | sed 's/.lean$//'); do echo "replay $m"; lake env leanchecker $m; free -m | sed -n 2p; done
+          echo REPLAY DONE

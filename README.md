@@ -1,6 +1,6 @@
 # Holographic entropies of regions near a null plane violate a static entropy inequality
 
-**Arhan Canli** (Quantavane). Preprint, version 1.1, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.2, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 In a static holographic spacetime the entropy of a boundary region is the area of a minimal surface (Ryu and Takayanagi, RT). These entropies obey infinitely many linear inequalities, for example strong subadditivity and the monogamy of mutual information. For time-dependent configurations the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). Do the HRT entropies obey the same inequalities? This was proved in three bulk dimensions for simply connected spacetimes, and expected in every dimension.
 
@@ -17,6 +17,7 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 - **Theorem 1.** For one explicit layout, with lenses of size delta <= 1e-6 and a tilt 0 < eta <= 1e-7 delta^2 away from the null directions, the HRT entropies satisfy 4G (left side minus right side) <= -2e-11 delta^4 < 0. The extremal surfaces are constructed, and the maximin form and the extremal form of the HRT formula are shown to agree for them.
 - **Theorem 2.** For every layout in this order and all delta below an explicit bound the difference is -c4 delta^4 + c2 eta delta^2 up to delta^6 and eta delta^4, with c4 >= (12/pi^3)(132 ln 2 - 91)[bc][ad] > 0.
 - **Theorem 12 (new in version 1.1, computer-assisted).** For one explicit layout of ordinary size, delta = 3/10 and eta = 1/50000, the maximin entropies satisfy -2.862e-7 <= 4G (left side minus right side) <= -1.836e-7 < 0, for AdS radius one. The proof is a two-sided bound by integrals over an explicit trial surface, and an enclosure of these integrals by programs with rigorous error bounds. It is about the maximin form of the formula only.
+- **Formal proofs (new in version 1.2, folder `lean`).** The static inequality for minimum cuts of finite graphs with nonnegative weights, Corollary 4 for graphs, the algebra of the mechanism, and the lower bound for the coefficient c4, defined by its integral (22), are proved in Lean 4. Theorems 1, 2 and 12 are not formalized. The table in [`lean/README.md`](lean/README.md) says for each statement what is assumed.
 - The related inequality with six more terms (number 7 in arXiv:2508.21823, one of the inequalities of Bao, Nezami, Ooguri, Stoica, Sully and Walter) is violated too if the entropies of the four lenses obey subadditivity. No graph model by minimal cuts reproduces the entropies of these regions.
 - **Numerical, without expansion:** three solvers that share no code give the same values and show the violation for lenses of ordinary size, up to a displacement of about 0.45 times the radius of the disc. For example -3.8625e-7 at displacement 0.3 and eta = 2e-5.
 
@@ -60,9 +61,10 @@ The program in ball arithmetic (Arb) takes about seven hours of processor time; 
 ## Versions
 - 1.0 (24 December 2026): first version.
 - 1.1 (24 December 2026): Theorem 12 (Section 10 of the paper) and `programs/certificate`. The other results are unchanged, and so are the numbers of theorems, equations and tables. Sections 10 and 11 of version 1.0 are now Sections 11 and 12.
+- 1.2 (24 December 2026): folder `lean` with formal proofs of parts of the paper. The theorems, their proofs in the paper and all numbers are unchanged.
 
 ## Status
-Not peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
+Not peer reviewed, and nobody outside the project has checked it. Parts of the paper have been formalized in Lean 4 (folder `lean`): the static inequality for minimum cuts of finite graphs, the algebra of Section 1.3 with the four conditional mutual informations as assumptions, and the bound (4) for c4 as defined by the integral (22). Theorems 1, 2 and 12 and the expansion (3) of the areas have not. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content.
 
 ## Licence
-Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs: MIT (`LICENSE-CODE`).
+Copyright (c) 2026 Arhan Canli (Quantavane). Text: CC BY 4.0 (`LICENSE`). Programs and Lean files: MIT (`LICENSE-CODE`).

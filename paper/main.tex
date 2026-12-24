@@ -9,7 +9,7 @@
 \emergencystretch=1.5em
 \title{\vspace{-14mm}Holographic entropies of regions near a null plane\\violate a static entropy inequality}
 \author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
-\date{\small Preprint, version 1.1, December 2026}
+\date{\small Preprint, version 1.2, December 2026}
 \begin{document}
 \maketitle
 
@@ -517,10 +517,10 @@ The programs, and the output lines of S and F behind Table~\ref{tab}, are in the
 They are the three solvers, the evaluation of their output, the check of the contraction maps, the coefficient $c_4$ in ball arithmetic and from \eqref{closed}, the constants of Sections \ref{proof1} and \ref{exi}, and the null reductions of Section~\ref{other}. The folder \texttt{programs/certificate} contains the two programs of Section~\ref{cert}, the coefficients of the trial fields, the controls, and the lines that both programs printed. Each program outside this folder ends with one line \texttt{RESULT} and contains controls; in this folder \texttt{combine.py} and \texttt{point\_control.py} contain them. The proofs of Theorems \ref{T1} and \ref{T2} use programs in one place only: the finite check of the contraction maps in Proposition~\ref{static}, which is a known result. The proof of Theorem~\ref{T3} also needs the enclosures of Section~\ref{cert}.
 
 \section*{Versions}
-Version 1.0: 24 December 2026. Version 1.1, of the same day, adds Theorem~\ref{T3} with Section~\ref{cert} and the sentences that refer to it, and it replaces the last open question, which this theorem answers in the maximin form. Nothing else was changed. The numbers of theorems, equations and tables of version 1.0 are the same; its Sections 10 and 11 are now Sections \ref{other} and \ref{open}.
+Version 1.0: 24 December 2026. Version 1.1, of the same day, adds Theorem~\ref{T3} with Section~\ref{cert} and the sentences that refer to it, and it replaces the last open question, which this theorem answers in the maximin form. Nothing else was changed. The numbers of theorems, equations and tables of version 1.0 are the same; its Sections 10 and 11 are now Sections \ref{other} and \ref{open}. Version 1.2 adds the folder \texttt{lean} with formal proofs of parts of the paper, and replaces one sentence of the next section. Theorems, proofs and numbers are unchanged.
 
 \section*{Statement on the use of artificial intelligence, and status}
-AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. Parts of the paper have been formalized in Lean 4 (folder \texttt{lean} of the repository): the static inequality for minimum cuts of finite graphs, Corollary~\ref{nograph} for graphs, the algebra of Section~\ref{why} with the values of the four conditional mutual informations as assumptions, and the bound \eqref{c4bound} for $c_4$ defined by \eqref{c4}. Theorems \ref{T1}, \ref{T2} and \ref{T3} and the expansion \eqref{main} of the areas have not.
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
 \bibitem{BF} N.~Bao, C.~Ferko, Beyond strong subadditivity: holographic entropy inequalities along renormalization group flows, arXiv:2608.25287.
