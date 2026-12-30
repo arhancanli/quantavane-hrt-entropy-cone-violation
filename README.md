@@ -1,6 +1,6 @@
 # Holographic entropies of regions near a null plane violate a static entropy inequality
 
-**Arhan Canli** (Quantavane). Preprint, version 1.3, December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
+**Arhan Canli** (Quantavane). Preprint, version 1.4, 30 December 2026: [`paper/main.pdf`](paper/main.pdf). Not peer reviewed.
 
 In a static holographic spacetime the entropy of a boundary region is the area of a minimal surface (Ryu and Takayanagi, RT). These entropies obey infinitely many linear inequalities, for example strong subadditivity and the monogamy of mutual information. For time-dependent configurations the entropy is the area of an extremal surface (Hubeny, Rangamani and Takayanagi, HRT). Do the HRT entropies obey the same inequalities? This was proved in three bulk dimensions for simply connected spacetimes, and expected in every dimension.
 
@@ -28,7 +28,7 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 - A. Mishra and A. Senthilkumar (public notes, [github.com/anshM123/MAJOR](https://github.com/anshM123/MAJOR), November 2026) pose the question for vacuum AdS4 with arbitrary boundary slices.
   They also give a proof, under regularity hypotheses, that all static inequalities persist under small perturbations of a time-symmetric configuration. We have not checked it. The lenses here are not such perturbations.
 - The question is also listed in the collection Physics Commons, problems PC-38 and PC-986. For AdS3, T. Chen submitted there ([issue 6776](https://github.com/OpenRSI-Foundation/physics-commons/issues/6776), 24 December 2026) a Lean proof of another inequality, the cyclic one for five parties, for one boundary of a rotating wormhole. We did not check that proof.
-- **Found independently at the same time.** H. Ennoura ([arXiv:2612.41508](https://arxiv.org/abs/2612.41508), 24 December 2026) shows that the vacuum violates a static inequality in four or more bulk dimensions. E. Root ([github.com/eli-root/rt-hrt-4d-counterexample](https://github.com/eli-root/rt-hrt-4d-counterexample), 24 December 2026) proves a violation in pure AdS4, and on 26 December a violation with all regions at one time on a flat, static boundary, which this paper does not contain. Version 1.0 of this paper was public on 23 December 2026 (UTC). We have not checked the other proofs.
+- **Found independently at the same time.** H. Ennoura ([arXiv:2612.41508](https://arxiv.org/abs/2612.41508), 24 December 2026) shows that the vacuum violates a static inequality in four or more bulk dimensions. E. Root ([github.com/eli-root/rt-hrt-4d-counterexample](https://github.com/eli-root/rt-hrt-4d-counterexample), public since 25 December 2026) proves a violation in pure AdS4, and on 26 December a violation with all regions at one time on a flat, static boundary, which this paper does not contain. X.-X. Ju and E. Root ([arXiv:2612.46673](https://arxiv.org/abs/2612.46673), 29 December 2026) published the first of these two results as a paper; by their account they found it on 24 December. They compute the leading term by a short argument, report a verification in Lean, and point out that all stabilizer states obey the inequality, so that its violation also takes the entropies out of the stabilizer entropy cone. Version 1.0 of this paper was public on 23 December 2026 (UTC). We have not checked the other proofs.
 - We have not found an earlier violation. The paper says where we searched and which sources we could not search.
 
 ## What is not claimed
@@ -42,6 +42,8 @@ E is close to a half-plane or a disc. A, B, C, D are thin lenses along its edge,
 ## Later papers
 - [Which static entropy inequalities fail in this way](https://github.com/arhancanli/quantavane-hrt-inequality-map): in every bulk dimension D >= 4 the inequality above and others, among them the toric (3,3) inequality, fail for thin lenses. The cyclic ones are obeyed by thin lenses at small displacement; whether they hold for all regions is open.
 - [Cyclic inequalities with the symmetry of a regular polygon](https://github.com/arhancanli/quantavane-hrt-polygon-symmetry): a proof for symmetric arrangements in time-dependent states, under the assumptions of Wall's maximin theorem.
+- [A curved bound](https://github.com/arhancanli/quantavane-entropy-cone-curved-boundary): static states and thin lenses near one light plane, at small displacement, obey a bound with square roots in place of the inequality above. Whether all regions obey it is open.
+- [Regions with corners](https://github.com/arhancanli/quantavane-null-corner-entropy): displacements as large as the distances. The violation grows in proportion to the logarithm of the range of distances (maximin form, limit of fine teeth, a slice with light-like pieces).
 
 ## Programs
 Python 3.9 or newer with `numpy` and `scipy`; `coefficient.py` and the folder `certificate` also need `python-flint`, and `certificate/ballcert.cpp` a C++17 compiler. Each program contains controls and prints one line `RESULT` at the end; for the folder `certificate` this is done by `combine.py` and `point_control.py`. See `programs/README.txt`.
@@ -71,6 +73,7 @@ The program in ball arithmetic (Arb) takes about seven hours of processor time; 
 - 1.1 (24 December 2026): Theorem 12 (Section 10 of the paper) and `programs/certificate`. The other results are unchanged, and so are the numbers of theorems, equations and tables. Sections 10 and 11 of version 1.0 are now Sections 11 and 12.
 - 1.2 (24 December 2026): folder `lean` with formal proofs of parts of the paper. The theorems, their proofs in the paper and all numbers are unchanged.
 - 1.3 (30 December 2026): corrections, see the next section.
+- 1.4 (30 December 2026): the paper of X.-X. Ju and E. Root and two later papers of ours are cited, and the open questions say what has been answered since. One date is corrected: E. Root's repository has been public since 25 December (UTC), not 24 December. Theorems, proofs, numbers and programs are unchanged.
 
 ### Changes since version 1.2
 Theorems 1, 2 and 12, the propositions and lemmas, all numbers of version 1.2, the numbering and the programs are unchanged.
