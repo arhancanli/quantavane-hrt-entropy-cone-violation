@@ -20,7 +20,7 @@ Entropies are in units with 4G_N = 1.
 | Proposition 5, inequality (2), graphs | `Q7_nonneg` (HRTStatic) | nothing |
 | Corollary 4, graphs | `not_minCut_of_QE_neg` (HRTStatic) | the number Q_E of the given vector is negative |
 | Corollary 4, cone | `not_mem_cone_of_QE_neg` (HRTStatic) | the same; the cone is the closed convex hull of all vectors of minimum cuts of graphs |
-| Corollary 3, without its limits | `Q7_neg_of_QE_neg` (HRTStatic) | subadditivity for A, D and for B, C |
+| Corollary 3, without its limits | `Q7_neg_of_QE_neg` (HRTStatic) | subadditivity for A, D and for B, C (since version 1.3 the paper proves it for the maximin form; that proof is not formalized) |
 | Identity (6) and table (9) | `QE_eq`, `Q7_eq`, `q_table` (HRTStatic) | nothing |
 | Section 1.3, the mechanism | `QE_neg_iff`, `QE_eq_neg_polar`, `not_minCut_of_superadditive` (HRTMechanism) | I(A:D\|BE) = N(u_C), I(A:D\|CE) = N(u_B), I(A:D\|E) = N(u_B + u_C), I(B:C\|E) = 0 for a quadratic form N |
 | Form (5), mixed term | `shearForm_add`, `shearForm_superadditive` (HRTMechanism) | integrability; that (5) is the second order change of an area is not proved |
